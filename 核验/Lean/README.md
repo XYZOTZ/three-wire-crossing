@@ -35,9 +35,25 @@ theorem one_more (left right : ℕ) :
 
 [Constructions.lean](SixColumns/Constructions.lean) 给出五种分配的全部函数，并证明它们逐行成立。Lean 只读取数学定义和证明，运行时无需 Python 生成的表格。
 
+## 两项加两项怎样做到
+
+用 $[x=u]$ 表示相等得 1 分，不等得 0 分。记 $D(x,y)=[y=1]-[x=1]$。前两对字母有一个小恒等式。
+
+$$
+[x=u][y=v] = D(x,y)D(u,v)+[x=v][u=y].
+$$
+
+代入 0 和 1，逐一检查 16 种情况就能证明。[two_pairs](SixColumns/Constructions.lean) 完成了这一步。右侧第一个乘积采用 $(x,y)$ 和 $(u,v)$，第二个乘积采用 $(x,v)$ 和 $(u,y)$。把等式两边同时乘以
+
+$$
+[z=w] = [z=0][w=0]+[z=1][w=1]
+$$
+
+再展开，右边的两种分组就各有两个乘积。两边的函数值只需要 0、1 和 −1。
+
 ## 四项加一项为什么不够
 
-把左边的三个字母用作行号，右边的三个字母用作列号。目标变成八阶单位矩阵。前四个乘积项合起来可以写成 $UV$，其中 $U$ 有四列，$V$ 有四行。
+把左边的三个字母用作行号，右边的三个字母用作列号。目标变成八阶单位矩阵。前四个乘积项合起来可以写成 $UV$，其中矩阵 $U$ 有四列，矩阵 $V$ 有四行。
 
 另一组的一项交换了最后一对字母。把前两对字母各自的左端合并成一个四选一的字母，右端也这样做，行号记作 $(i,j)$，列号记作 $(k,l)$。这项在表中的值为 $A(i,l)B(j,k)$。引入两个二进制字母 $(d,r)$，就能把它写成 $LR$，其中
 
@@ -45,7 +61,7 @@ $$
 L_{(i,j),(d,r)} = A(i,d)[r=j],\qquad R_{(d,r),(k,l)} = [d=l]B(r,k).
 $$
 
-方括号内的等式成立时取 1，否则取 0。如果 $UV+LR=I$，把 $U,L$ 并排拼接，把 $V,R$ 上下拼接，就得到两张相乘为单位矩阵的方阵。交换乘法顺序后结果仍是单位矩阵，右下角那一块给出 $RL=I$。
+如果 $UV+LR=I$，把 $U,L$ 并排拼接，把 $V,R$ 上下拼接，就得到两张相乘为单位矩阵的方阵。交换乘法顺序后结果仍是单位矩阵，右下角那一块给出 $RL=I$。
 
 取 $d=0$ 和 $r=1$。计算 $RL$ 的这个对角元素时，每个乘积都要求同一个字母同时等于 0 和 1，因此这个位置等于 0。单位矩阵的对角元素必须等于 1，产生矛盾。
 
@@ -73,5 +89,19 @@ lake env leanchecker -v SixColumns
 ```
 
 [Check.lean](Check.lean) 会列出结论和所用公理，并把定理分别用于有理数和二元有限域。七个被检查的定理只依赖 Lean 的标准公理 `propext`、`Classical.choice`、`Quot.sound`。最后一条命令让 Lean 内核重新检查项目中的声明。
+
+## 进一步复核
+
+下面两条命令可以分别运行。第一条命令让 Lean 从空白内核环境重新检查整个模块和它导入的声明，耗时较长。
+
+```powershell
+lake env leanchecker --fresh -v SixColumns
+```
+
+第二条命令将 [Check.lean](Check.lean) 列出的七条定理和它们依赖的声明直接传给 Nanoda。它使用独立的检查程序。[nanoda.json](nanoda.json) 只允许上面列出的三条公理。在 Linux 的 Bash 终端中，用 Lean 4.37.0-rc2 附带的 Nanoda 0.4.31 共核验了 18,617 条声明，包含这七条定理所依赖的定义和定理。
+
+```bash
+lake env leanexport SixColumns -- SixColumns.classification SixColumns.minimum_four SixColumns.minimal_iff SixColumns.four_one_vs_two_two SixColumns.one_more SixColumns.no_three SixColumns.twist_obstruction | lake env nanoda_bin nanoda.json
+```
 
 这里完整证明的是手稿的定理 6。大尺寸下的增长指数、相似度极限以及一般矩形矩阵的最优公式仍以手稿中的数学论证为准。
