@@ -1,0 +1,11 @@
+name = "six_columns"
+version = "1.0.0"
+defaultTargets = ["SixColumns"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "a7bad5ae42e320dcf36ebf887120108d5239c727"
+
+[[lean_lib]]
+name = "SixColumns"
