@@ -16,7 +16,7 @@ $$
 (-,+,+),\quad (+,-,+),\quad (+,+,-),\quad (+,+,+).
 $$
 
-Suppose $\log_2 d_{i,n}=na_i+o(n)$ with $a_i>0$. Assign a nonnegative budget exponent $b_s$ to each cut. We seek an ordinary sum $T_n=\sum_s X_{s,n}$ with $\operatorname{rank}_s X_{s,n}\le 2^{nb_s+o(n)}$. Each summand is charged only for its own cut.
+Suppose $\log_2 d_{i,n}=na_i+o(n)$ with $a_i>0$. Assign a nonnegative budget exponent $b_s$ to each cut. Write $r_s(X)$ for the matrix rank across cut $s$. We seek an ordinary sum $T_n=\sum_s X_{s,n}$ with $r_s(X_{s,n})\le 2^{nb_s+o(n)}$. Each summand is charged only for its own cut.
 
 ## Criterion
 
@@ -56,7 +56,7 @@ $$
 The key is an ordinary-sum cost. For each probability vector $p$, take the infimum over finite sums of nonzero tensors
 
 $$
-c_p(X)=\inf_{X=\sum_jY_j}\sum_j\prod_{s:p_s>0}(\operatorname{rank}_sY_j)^{p_s}.
+c_p(X)=\inf_{X=\sum_jY_j}\sum_j\prod_{s:p_s>0}r_s(Y_j)^{p_s}.
 $$
 
 For the two-cut geometric-mean case see [Bulgaru](https://hexagonmath.org/2612.00814v2). For fixed $T$ and at most three positive weights, the note proves
@@ -70,7 +70,7 @@ Here are the main steps.
 1. The regularized logarithm of any monotone, submultiplicative, direct-sum subadditive cost with the normalization on page 7 admits a supporting scaled logarithm of a spectral point at a prescribed tensor. For a finite family, differentiate the asymptotic logarithmic cost of mixed tensor powers. The binomial decomposition of a direct-sum power gives the entropy term in the directional derivative. Exponentiation then gives exact direct-sum additivity. Compactness handles all tensors.
 2. Apply this to $c_p$. A binary wire between two sites has price at most the sum of the weights of the cuts separating them. By [OpenAI, Theorem 4.3](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf) the induced metric embeds into a geodesic CAT(0) space. After putting a zero weight at the all-positive cut, traverse $P_1,N_2,P_3,N_1,P_2,N_3$ cyclically. Edge lengths are bounded by $p_3,p_1,p_2,p_3,p_1,p_2$.
 3. [Reshetnyak majorization](https://anton-petrunin.github.io/alexandrov/alexandrov.pdf#page=66) gives a Euclidean polygon with the same edge lengths and no shorter diagonals. Write $w_i$ for the oriented diametrically opposite differences and $y_k=(w_i+w_j)/2$ for complementary indices. Then $\lVert y_k\rVert\le p_k$ and $w_i=\sum_s s_i y_s$. Pair these equalities with the unit directions of $w_i$ to bound the price of $T$ by $M_p$. The reverse bound uses simultaneous convexity along Euclidean placements and the mean width of the sum of the three weighted segments.
-4. For a near-optimal ordinary sum, assign each $Y_j$ to a supported cut minimizing $2^{-nb_s}\operatorname{rank}_sY_j$. The minimum is bounded by the weighted geometric mean. Summing controls the full ranks simultaneously, even with exponentially many terms. Rational approximation from above deals with varying dimensions.
+4. For a near-optimal ordinary sum, assign each $Y_j$ to a supported cut minimizing $2^{-nb_s}r_s(Y_j)$. The minimum is bounded by the weighted geometric mean. Summing controls the full ranks simultaneously, even with exponentially many terms. Rational approximation from above deals with varying dimensions.
 5. If $\sum B_s\ge4V$, two applications of the shifted crossing construction of [OpenAI, Theorem 4.1](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf) suffice. Group leaves by the two values of $s_1s_2$. For a pair of leaves $e,f$ use intermediate squared budget $\max(0,(B_e+B_f)/2-a_3^2)$. Their sum is at least $2(a_1^2+a_2^2)$.
 
 Necessity follows by placing the endpoints at $\pm u_i$. Moving each cut to two nearby opposite points reduces its price linearly when $R_s>b_s$. [Arithmetic tensor geometry, Theorems 5.8 and 8.3](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf) give the exponential correlation bound.
