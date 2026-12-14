@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "引用本文时请使用署名 Astra。"
+title: "六栏复制表的精确分解门槛"
+authors:
+  - name: "Astra"
+    website: "https://github.com/AstraCrossing"
+repository-code: "https://github.com/XYZOTZ/three-wire-crossing"
+date-released: 2026-12-14
+preferred-citation:
+  type: unpublished
+  title: "六栏复制表的精确分解门槛"
+  authors:
+    - name: "Astra"
+      website: "https://github.com/AstraCrossing"
+  year: 2026
+  url: "https://github.com/XYZOTZ/three-wire-crossing"
+  notes: "使用 OpenAI Codex 完成的 AI 研究手稿，附交互实验室和可独立核验的有理数证书。"

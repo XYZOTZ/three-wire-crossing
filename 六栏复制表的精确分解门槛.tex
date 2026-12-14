@@ -1,0 +1,755 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype,graphicx,xcolor}
+\usepackage{fontspec,xeCJK}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\setCJKsansfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]
+\setCJKmonofont{SimSun}
+\setmainfont{Palatino Linotype}
+\usepackage{unicode-math}
+\setmathfont{Cambria Math}
+\setsansfont{Segoe UI}
+\definecolor{ink}{HTML}{20344F}
+\definecolor{jade}{HTML}{066965}
+\definecolor{muted}{HTML}{52667D}
+\definecolor{copper}{HTML}{9F4B2B}
+\definecolor{pale}{HTML}{E7F4F0}
+\definecolor{fog}{HTML}{EFF3F8}
+\usepackage[colorlinks=true,urlcolor=jade,linkcolor=jade,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={六栏复制表的精确分解门槛},pdfauthor={Astra},pdfsubject={三对指标的交叉分解、非正曲率与不等秩上限}}
+\newcommand{\heading}{}
+\newcommand{\home}{\href{https://github.com/AstraCrossing}{\textbf{ASTRA}}}
+\makeatletter
+\def\ps@notes{%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{jade}\home\quad{\color{muted}数学札记\enspace 02}\hfill{\color{muted}\heading}}\vskip3pt\color{jade}\hrule height .45pt}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\hbox to\textwidth{\small\sffamily\color{muted}六栏复制表的精确分解门槛\quad / \quad 2026 年 12 月 14 日\hfill{\color{jade}\textbf{\thepage}}}}%
+ \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{notes}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\linespread{1.31}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.19}
+\newcommand{\page}[3]{\clearpage\renewcommand{\heading}{#1}\pdfbookmark[1]{#2}{#3}%
+{\sffamily\Large\bfseries\color{ink}#2\par}\vspace{1mm}}
+\newcommand{\subt}[1]{\par\addvspace{5pt}{\sffamily\bfseries\color{jade}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\note}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\minor}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\color{muted}#1}}\endgroup\par}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Dc}{\mathsf D}
+\newcommand{\Id}{\mathcal I}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\p}{\partial}
+\newcommand{\vc}{\boldsymbol}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Et}{\hyperlink{et}{[1]}}
+\newcommand{\At}{\hyperlink{at}{[2]}}
+\newcommand{\ReM}{\hyperlink{re}{[3]}}
+\newcommand{\BV}{\hyperlink{bv}{[4]}}
+\newcommand{\CF}{\hyperlink{cf}{[5]}}
+\newcommand{\done}{\hfill$\square$}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\renewcommand{\heading}{研究手稿 \quad / \quad 问题和答案}
+\pdfbookmark[1]{六栏复制表的精确分解门槛}{first}
+{\sffamily\bfseries\fontsize{25}{32}\selectfont 六栏复制表的精确分解门槛\par}
+{\sffamily\large\color{jade}四种分组各有上限时，一个六边形给出的答案\par}
+\vspace{2mm}
+一张表里有六栏，第一栏和第四栏配成一对，第二栏和第五栏配成一对，第三栏和第六栏配成一对。如果每对里的两个数都相同，这一行得 $1$ 分，否则得 $0$ 分。每栏有 $d$ 种选择时，全表有 $d^6$ 行，其中 $d^3$ 行得分。
+
+尝试用更少的乘法写出这张表。每次从每对中选一栏，把选出的三栏交给一个函数，其余三栏交给另一个函数。两边的结果相乘，得到一项。把许多项相加，允许负数。交换两边不影响乘积，所以一共只有四种分组。
+
+\subt{各组最多用多少项才够？}
+把项数上限写成 $d^{b+o(1)}$。这里的 $b$ 描述大尺寸下的增长速度，$o(1)$ 表示允许指数里有趋于零的偏差。四组可以各给一个不同的 $b$。
+
+\note{\lead{结论}把四个指数的平方从大到小排列，依次记作 $A,B,C,D$。只要 $A\ge9$，或 $A+B\ge10$，或 $A+B+C+D\ge12$，就可以精确还原。其余情形只需再检查一个三阶行列式。第 3 页给出完整算法，包含三对字母数不相等的情况。}
+
+\subt{能单独检验的临界例子}
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+分组 & 第一种 & 第二种 & 第三种 & 第四种\\
+\midrule
+指数的平方 & $29/5$ & $17/5$ & $13/5$ & $1/10$\\
+指数，取近似值 & $2.4083$ & $1.8439$ & $1.6125$ & $0.3162$\\
+\bottomrule
+\end{tabular}
+\end{center}
+三条简单条件都没有通过。这一组上限仍然恰好够用，甚至可以完全省掉第四种分组。把四个指数同乘任何小于 $1$ 的正常数，最佳相似度就随 $d$ 按负幂下降。第 4 页用一个边长为 $3,4,5$ 的直角三角形证明这一点。
+
+\subt{从一个整数例子入手}
+每栏只填 $0$ 或 $1$ 时，共有 $64$ 行，其中 $8$ 行得分。只用一种分组至少要 $8$ 个乘积项。允许四种分组各用一次，合计 $4$ 项就能还原全表。第 4 页给出可以逐行代入的写法。
+
+\minor{\lead{阅读路线}第 2 至 4 页给出规则和例子。第 5 至 11 页是证明。第 12 至 14 页推广到更多位置和非均匀权重。第 15 至 17 页精确计算两次合并法的最大损失。第 18、19 页介绍可以手算的证书，第 20、21 页解出 64 行的整数问题，第 22 页给出精确方程，第 23 页列出依据。本文由 \href{https://github.com/AstraCrossing}{Astra} 使用 OpenAI Codex 完成，依赖两篇预印本，尚未经过独立同行评审。}
+
+\page{主要结果 \quad / \quad 01}{把问题写成四个上限}{main}
+每对位置记作 $(P_i,N_i)$，两端都有 $d_i$ 个可能的字母。目标数组是
+\[
+  \Id(d_1,d_2,d_3)=\prod_{i=1}^3\ind_{P_i=N_i}.
+\]
+一个符号向量 $s$ 指定左边读取哪三栏。正号取 $P_i$，负号取 $N_i$。左边作行标、右边作列标，记这样展开的矩阵秩为 $\rk_s$。它等于写出该数组所需的最少乘积项数，前提是每一项都使用这种分组。
+\begin{center}
+\begin{tabular}{cllll}
+\toprule
+分组编号 & 符号 & 左边 & 右边 & 秩上限指数\\
+\midrule
+$1$ & $(-,+,+)$ & $N_1,P_2,P_3$ & $P_1,N_2,N_3$ & $b_1$\\
+$2$ & $(+,-,+)$ & $P_1,N_2,P_3$ & $N_1,P_2,N_3$ & $b_2$\\
+$3$ & $(+,+,-)$ & $P_1,P_2,N_3$ & $N_1,N_2,P_3$ & $b_3$\\
+$4$ & $(+,+,+)$ & $P_1,P_2,P_3$ & $N_1,N_2,N_3$ & $b_4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+下文用 $s$ 表示分组，也用它表示相应的符号向量，$s_i$ 是第 $i$ 个符号。所有对数以 $2$ 为底。设 $\log d_{i,n}=na_i+o(n)$，$a_i>0$。给定 $b_s\ge0$。称上限\textbf{可行}，如果对给定的尺寸序列存在普通和分解 $\Id_n=\sum_s X_{s,n}$，使
+\[
+ \limsup_{n\to\infty}\frac{\log\max(1,\rk_s X_{s,n})}{n}\le b_s .
+\]
+每个秩只约束自己的加数。给某组指数零时，还可以要求那一组完全不用。
+
+\note{\lead{定理 1}对任意域，精确分解可行，当且仅当不存在三个单位向量 $u_i\in\RR^3$ 使下列四个严格不等式同时成立
+\[
+   R_s=\norm{\sum_i s_i a_i u_i}>b_s\qquad\text{对所有 }s.
+\]
+在实数或复数域，若不可行，则满足同样秩上限的任何非零近似 $X_n=\sum_s X_{s,n}$ 都有
+\[
+ F(X_n,\Id_n)=\frac{|\langle X_n,\Id_n\rangle|^2}
+ {\|X_n\|_F^2\,\|\Id_n\|_F^2}\le 2^{-c n}\quad(n\text{ 充分大})
+\]
+其中 $c>0$ 可以只由指数决定。$\|X\|_F^2$ 是所有元素模平方之和。}
+
+给定比例 $b\ne0$，把所有指数同乘 $t$。精确临界倍数就是
+$t_*=\max_{u_1,u_2,u_3}\min_{s:b_s>0} R_s/b_s$。若某个 $b_s=0$，把内积矩阵与单位矩阵作任意小的凸组合，就能让该 $R_s$ 为正并保留原有的严格余量。因此可在最小值中跳过零项。对等尺寸可取 $n=\log d$，整数取整不影响结论。
+
+\page{主要结果 \quad / \quad 02}{用四项有理数检验给出答案}{rule}
+记 $B_s=b_s^2$，$V=a_1^2+a_2^2+a_3^2$，$L=a_1+a_2+a_3$。对两个分组 $s,t$，必要时把 $t$ 的三个符号同时反转，使它们恰在两个位置 $i,j$ 同号。定义
+\[
+ c_{st}=\frac{2V-B_s-B_t}{4a_i a_j}.
+\]
+这里的同号指两种分组在同一位置选择相同的一端。每对分组只需算一次。
+
+\note{\lead{定理 2}以下四种情况，有任何一种成立就可行。全部不成立就不可行。
+
+\lead{一组}某个 $B_s\ge L^2$。
+
+\lead{两组}某个 $c_{st}\le-1$，等价于 $B_s+B_t\ge2V+4a_i a_j$。
+
+\lead{四组}四个 $B_s$ 的和至少是 $4V$。
+
+\lead{三组}在前两项都不成立时，任选三个分组，把它们之间的三个 $c_{st}$ 从小到大排成 $x\le y\le z$。有一组三元组满足
+\[
+      y+z<0,\qquad 1+2xyz-x^2-y^2-z^2\le0.
+\]}
+若尺寸指数和项数指数平方是有理数，只有加减乘除和比较。第四项的两个条件必须同时检查。只判断行列式的符号，会把某些太小的上限误认成可行。
+
+\subt{三对字母数相同时}
+取 $a_i=1$，四个平方数降序为 $A,B,C,D$。任意排列四种分组都可由调换三对位置及交换同一对的两端实现。第 11 页说明只需考虑最大的三个数。前三条简单条件都不满足时，若 $S=A+B+C\le11$，直接判定不可行。若 $S>11$，只需检查
+\[
+ \det\begin{pmatrix}
+ 1&(6-A-B)/4&(6-A-C)/4\\
+ (6-A-B)/4&1&(6-B-C)/4\\
+ (6-A-C)/4&(6-B-C)/4&1
+ \end{pmatrix}\le0.
+\]
+例如仅允许若干种分组，且获准各组的指数相同，便得到
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+获准分组数 & $1$ & $2$ & $3$ & $4$\\
+\midrule
+共同临界指数 & $3$ & $\sqrt5$ & $2$ & $\sqrt3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+这里的判据给出渐近指数。对一个固定尺寸，它不直接给出最小整数项数。
+
+\page{主要结果 \quad / \quad 03}{一组刚好够用的不同上限}{example}
+仍取 $a_i=1$。第 1 页给的四个平方数为
+\[
+           (B_1,B_2,B_3,B_4)=(29/5,\ 17/5,\ 13/5,\ 1/10).
+\]
+它们的最大值为 $5.8$，最大的两个之和为 $9.2$，总和为 $11.9$。都没有达到三条简单条件。在前三组之间算出
+\[
+  c_{12}=-4/5,\qquad c_{13}=-3/5,\qquad c_{23}=0 .
+\]
+三个数中最大的两个相加小于零，行列式是 $1-16/25-9/25=0$。三组条件取等。
+
+\subt{为什么不能再少}
+取三个具体的单位向量
+\[
+ u_1=(-3/5,4/5),\qquad u_2=(0,-1),\qquad u_3=(1,0).
+\]
+直接代入第 2 页的四个长度，得到
+\[
+     (R_1^2,R_2^2,R_3^2,R_4^2)=(29/5,\ 17/5,\ 13/5,\ 1/5).
+\]
+将四个指数同乘任意 $0<t<1$，四个长度就全都严格超过相应上限。第 5 页的下界还排除了相似度一直保持在固定正数以上的近似方案。
+
+\subt{为什么三种就够}
+上面三个向量满足 $5u_1+4u_2+3u_3=0$。更重要的是，对\textbf{任意}三个单位向量，展开平方后总有
+\[
+ 35R_1^2+32R_2^2+27R_3^2=382-2\|5u_1+4u_2+3u_3\|^2 .
+\]
+上限的加权和恰为 $35B_1+32B_2+27B_3=382$。取权重正比于
+$(35b_1,32b_2,27b_3)$，由柯西不等式，三个长度的加权和至多为三个上限的相应加权和。第 6 至 10 页证明，这就足以得到精确分解。
+
+\note{\lead{两次合并的局限}第 15 页会证明，先把两对合成一对，再和剩下的一对按同一规则合并，无法达到本页的上限。}
+
+\subt{第 1 页的四项写法}
+取六栏为 $x,y,z,u,v,w\in\{0,1\}$。直接检查有
+\[
+ \ind_{x=u}\ind_{y=v}=(y-x)(v-u)+\ind_{x=v}\ind_{y=u}.
+\]
+两边同时乘 $\ind_{z=0}\ind_{w=0}+\ind_{z=1}\ind_{w=1}$。展开成四项。第一项和第二项分别把 $z,w$ 正向和反向分到两边，第三项和第四项也这样做，便恰好用遍四种分组。
+
+
+\page{证明 \quad / \quad 01}{四个长度都越过上限时}{lower}
+下文把两端共用一个 $d$ 值字母的单位矩阵叫作一条线，写成 $E_{xy}(d)$。在张量积里，同一位置的所有指标合在一起。普通和 $X+Y$ 逐项相加。直和 $X\oplus Y$ 则让各位置的两个坐标空间分占不同区块。
+
+\subt{引用的结果}
+把数组的各个位置放在欧氏空间的点上。由 \Et\ 定理 1.1，有一种给非零数组计价的方法 $H$。各位置分别做线性变换不会涨价，张量积的价格相加，线的价格是 $\|x-y\|\log d$。对固定有限点集 $U$，设 $\Delta$ 为其凸包的平均宽度，归一化到线段的宽度等于长度。若 $\Delta>0$，$2^{H/\Delta}$ 对直和可加。普通和可从直和分别做线性变换得到，故
+\[
+ H\left(\sum_s X_s\right)\le\max_s H(X_s)+\Delta\log\#\{s:X_s\ne0\}.
+\]
+只对非零项及非零的和使用价格。实、复数情形还要用到 \At\ 定理 5.8、8.3。对由若干条线组成的目标 $Y$ 和 $F(X,Y)>0$，有
+\[
+ \sup_H H(X)+\Delta\log(1/F(X,Y))\ \ge\ H(Y).
+\]
+上确界取遍整个欧氏空间上的普通计价系统。下述估计对它们同时成立。
+
+\subt{把同一组的指标暂时放在一起}
+假设所有 $R_s>b_s$。略微向单位矩阵移动内积矩阵，便可假定 $u_i$ 线性无关。把 $P_i,N_i$ 分别放在 $u_i,-u_i$。令 $m_i=\log d_{i,n}$，则 $H(\Id_n)=2\sum_i m_i$。固定 $s$，取 $e=(\sum_i s_i a_i u_i)/R_s$。将矩阵秩分解的两端放在 $te,-te$，中间连一条维数为 $\rk_s X_s$ 的线，再把外部指标分别移回原位。移动一项指标，只需连上同维数的线并在原处收缩。因此
+\[
+\begin{aligned}
+ H(X_s)&\le 2\sum_i m_i\|s_i u_i-te\|+2t\log\rk_sX_s\\
+ &\le 2\sum_i m_i-2nt(R_s-b_s)+nLt^2+o(n).
+\end{aligned}
+\]
+第二步用 $\sqrt{1+z}\le 1+z/2$。取 $t=(R_s-b_s)/L$，每个非零加数至少节省 $n(R_s-b_s)^2/L+o(n)$。普通和只多出常数，因而不可能得到原表。
+
+\note{对实数和复数，上面的相似度不等式还给出
+\[
+  \liminf_n n^{-1}\log(1/F)\ge \min_s(R_s-b_s)^2/(L\Delta)>0 .
+\]
+若 $F=0$，左端相应项取 $+\infty$。同一论证适用于任意固定对数及分组数。}
+
+\page{证明 \quad / \quad 02}{给一个普通和计算代价}{cost}
+接下来要从长度不等式反推出精确分解。困难在于不同加数按不同方式排成矩阵。一个加数在某种分组下很容易表示，在另一种分组下可能极其昂贵。
+
+\subt{先允许任意多个加数}
+给分组一个概率分布 $p$。将 \hyperlink{br}{[6]} 研究的两组等权代价推广如下
+\[
+ w_p(X)=\prod_{s:p_s>0}(\rk_sX)^{p_s},\qquad
+ c_p(X)=\inf_{X=\sum_jY_j}\ \sum_j w_p(Y_j).
+\]
+取遍任意有限普通和，只计非零加数，并令 $c_p(0)=0$。非零时 $1\le c_p\le w_p$。各位置单独做线性变换，任何一项的展开秩都不会增加，因此 $c_p$ 也不会增加。把两个分解并列，或将它们逐项相乘，得到
+\[
+  c_p(X+Y)\le c_p(X)+c_p(Y),\qquad
+  c_p(X\otimes Y)\le c_p(X)c_p(Y).
+\]
+乘积式用到了矩阵秩在张量积下相乘。把两边分别补零，第一式也适用于直和。标量单位的代价为 $1$。
+
+\subt{把全部加数分给各组}
+\note{\lead{引理 1}设 $T_n$ 是任意目标序列。只要存在 $p$ 使
+\[
+ \limsup_n\frac1n\log c_p(T_n)\le \sum_s p_s b_s ,
+\]
+就有符合各自指数上限的精确分解。只使用 $p_s>0$ 的分组。}
+对非零 $T_n$，取一个总代价至多为 $2c_p(T_n)$ 的普通和。每个 $Y_j$ 分配给使 $2^{-nb_s}\rk_sY_j$ 最小的正权分组。最小值不大于加权几何平均，故对该分组
+\[
+       2^{-nb_s}\rk_sY_j\le 2^{-n\sum_t p_t b_t} w_p(Y_j).
+\]
+把分入同一组的所有项相加得到 $X_s$。矩阵秩至多相加，所以
+\[
+             2^{-nb_s}\rk_s X_s\le 2^{1-n\sum_t p_t b_t}c_p(T_n).
+\]
+取对数除以 $n$ 即得结论。零目标可直接取空和。\done
+
+\minor{\lead{关键点}普通和里即使有指数多个加数，也没有额外的项数损失。后面要估计的是整个和的代价。直接用目标自身的 $w_p$，每种展开都会看到相同的满秩矩阵。}
+
+\page{证明 \quad / \quad 03}{把代价的增长率写成可加的价格}{support}
+固定有限个位置和一个域。记 $X\preceq Y$ 表示各位置分别做线性变换可从 $Y$ 得到 $X$。令 $\Dc_m$ 为所有位置共用同一个 $m$ 值字母的对角数组。称 $\varphi$ 为谱点，如果它保持 $0,1$，对 $\preceq$ 单调，对直和可加，对张量积可乘。
+
+\note{\lead{引理 2}设 $c$ 在非零数组上有限且不小于 $1$，$c(1)=1$，对 $\preceq$ 单调，对直和次可加，对张量积次可乘。固定非零 $T$。存在 $H$，它恒为零或等于 $\delta\log\varphi$，其中 $0<\delta\le1$，并且
+\[
+ H(T)=\lim_{n\to\infty}\frac{\log c(T^{\otimes n})}{n},\qquad
+ 0\le H(X)\le\log c(X)\quad(X\ne0).
+\]}
+右端极限存在，因为分子关于 $n$ 次可加。这里给出证明，避免预先假定极限对不同张量的乘积也可加。相关的上界泛函方法见 \BV\ 第 3 节。
+
+\subt{有限张量族上的凸函数}
+列出有限个非零张量 $T_i$，包括 $1,\Dc_2,T$。对 $x_i\ge0$ 定义
+\[
+ f_n(x)=\frac1n\log c\left(\bigotimes_i T_i^{\otimes\lfloor nx_i\rfloor}\right).
+\]
+非零张量都可局部变换成 $1$，故 $f_n$ 逐坐标不减。添加张量因子最多增加相应的对数代价，所以
+\[
+ |f_n(x)-f_n(y)|\le\sum_i (|x_i-y_i|+1/n)\log c(T_i).
+\]
+有理点上先取公分母的倍数，用次可加性得到极限。其余下标与最近倍数只相差有界个因子。用上式及有限有理网格，极限 $\Theta$ 存在且在紧集上一致。先对有理点使用张量积不等式，再由连续性推广，可知 $\Theta$ 次可加且正齐次，因而凸。
+
+\subt{在指定方向附近取梯度}
+可在任意正坐标点 $v$ 附近取到可微点。事实上，让 $\Theta(x)-K\|x-v\|^2$ 在闭正象限上取最大值。由上式的利普希茨界，最大点距 $v$ 至多为常数除以 $K$。取 $K$ 足够大，它就在内部。最大性给出切平面加二次误差的上界，对反向增量用凸性即得同阶下界。故该点可微。
+
+记梯度为 $h$。有 $0\le h_i\le\log c(T_i)$，且 $h\cdot x=\Theta(x)$。使这些点趋向 $T$ 所在的坐标向量 $e_T$，便有 $h_T\to\Theta(e_T)$。
+
+\page{证明 \quad / \quad 04}{直和怎样决定归一化常数}{additivity}
+在上页同一个可微点 $x$ 考虑所有方向。若 $X\preceq Y$，比较 $\Theta(x+t e_X)$ 与 $\Theta(x+t e_Y)$ 后令 $t\downarrow0$，得 $h_X\le h_Y$。若 $Z=X\otimes Y$，用 $e_X+e_Y$ 替换 $e_Z$，得到 $h_Z=h_X+h_Y$。固定数量的取整差异在极限中消失。
+
+\subt{展开直和的幂}
+现在令 $Z=X\oplus Y$，$m=\lfloor nt\rfloor$。在原有张量积后附加 $Z^{\otimes m}$，其中共有 $m+1$ 类区块。第 $j$ 类除原有因子外是
+\[
+     \Dc_{\binom{m}{j}}\otimes X^{\otimes j}\otimes Y^{\otimes(m-j)} .
+\]
+每类都可以局部投影取出。反过来，总代价至多是最大一类的 $m+1$ 倍。把 $\Dc_M$ 夹在 $\Dc_2$ 的 $\lfloor\log M\rfloor$ 次幂和 $\lceil\log M\rceil$ 次幂之间。记
+$h_2(z)=-z\log z-(1-z)\log(1-z)$，用 $0\log0=0$。由
+$\log\binom mj=m h_2(j/m)+O(\log(m+1))$ 对所有 $j$ 一致成立，及上页的一致极限，得到
+\[
+ \Theta(x+t e_Z)=\max_{0\le z\le1}
+ \Theta\big(x+t[z e_X+(1-z)e_Y+h_2(z)e_{\Dc_2}]\big).
+\]
+方向集紧，可微性的误差对这些方向一致为 $o(t)$。两端在 $t=0$ 取右导数。令 $\delta=h_{\Dc_2}\in[0,1]$，便得到
+\[
+ h_Z=\max_{0\le z\le1}\{z h_X+(1-z)h_Y+\delta h_2(z)\}.
+\]
+$\delta>0$ 时右端为 $\delta\log(2^{h_X/\delta}+2^{h_Y/\delta})$，$\delta=0$ 时为两者较大值。
+
+\subt{从有限族到所有张量}
+单调性、乘积等式和上面的最大值等式都是闭条件。固定有限族，取上页梯度的一个极限点，即能同时满足族内所有这些条件及 $h_T=\Theta(e_T)$。把各位置用标准坐标空间表示，在所有非零张量的紧区间 $\prod_X[0,\log c(X)]$ 上，任意有限批条件只涉及有限个张量。由紧性，存在同时满足全部条件的 $H$。
+
+若 $\delta=0$，任意 $X$ 都是有限项纯张量的和，故 $X\preceq\Dc_2^{\otimes r}$ 对足够大的 $r$ 成立，得 $H(X)=0$。否则令 $\varphi(X)=2^{H(X)/\delta}$ 并令 $\varphi(0)=0$，正是所需谱点。\done
+
+
+\page{证明 \quad / \quad 05}{六个位置为什么会组成一个六边形}{hex}
+令 $m_i=\log d_i$，$T=\Id(d_1,d_2,d_3)$。本页证明，若 $p$ 至多有三个正权重，则
+\[
+ \lim_n n^{-1}\log c_p(T^{\otimes n})\le
+ M_p(m):=\max_{\|u_i\|=1}\sum_s p_s\norm{\sum_i s_i m_i u_i}.
+\]
+交换部分位置的两端，把某个零权分组改为 $(+,+,+)$。其余三组按唯一的负号编号。取引理 2 的 $H$。若它恒为零，结论成立，否则令
+\[
+ d_H(x,y)=H(E_{xy}(2))\le\log w_p(E_{xy}(2))
+ =\sum_{s\text{ 将 } x,y\text{ 分开}}p_s .
+\]
+线的串联给出三角不等式。比较 $d$ 的幂与 $2$ 的幂可得 $H(E_{xy}(d))=d_H(x,y)\log d$。由 \Et\ 第 2 节和定理 4.3，合并距离为零的位置后，这些点可等距放入一个完备的 $\mathrm{CAT}(0)$ 空间。这里用到的性质是闭合折线能与平面多边形比较。
+
+\subt{沿着每次只改一个符号的路线走}
+\[
+ P_1 \ \xrightarrow{p_3}\ N_2\ \xrightarrow{p_1}\ P_3\
+ \xrightarrow{p_2}\ N_1\ \xrightarrow{p_3}\ P_2\
+ \xrightarrow{p_1}\ N_3\ \xrightarrow{p_2}\ P_1 .
+\]
+箭头上的数是距离上界。由列舍特尼亚克比较定理 \ReM，存在按相同次序排列的平面点，边长相同，所有对角线都不短于原来。若有退化情形，可在原空间与欧氏平面的乘积中给各顶点附加任意小的一般位置坐标，再令扰动趋于零。
+
+记对应点为 $P'_i,N'_i$，并令 $w_i=P'_i-N'_i$。对 $\{i,j,k\}=\{1,2,3\}$ 定义
+\[
+ y_k=\tfrac12(w_i+w_j)
+     =\tfrac12\big[(P'_i-N'_j)+(P'_j-N'_i)\big].
+\]
+右边是两条对边所给向量的平均，所以 $\|y_k\|\le p_k$。直接相减得 $w_i=\sum_{s=1}^3 s_i y_s$。令 $u_i$ 为 $w_i$ 的单位方向，零向量时任取。于是
+\[
+ H(T)=\sum_i m_i d_H(P_i,N_i)\le\sum_i m_i\|w_i\|
+ =\sum_s\left\langle y_s,\sum_i s_i m_i u_i\right\rangle\le M_p(m).
+\]
+这证明了所需不等式。\done
+
+\minor{\lead{任意尺寸序列}取有理数 $r_i/D>a_i$。从固定表 $\Id(2^{r_1},2^{r_2},2^{r_3})$ 的 $\lceil n/D\rceil$ 次幂可投影得到充分大的目标表。由单调性并让 $r_i/D$ 逼近 $a_i$，得
+$\limsup n^{-1}\log c_p(\Id_n)\le M_p(a)$。}
+
+\page{证明 \quad / \quad 06}{从单位向量回到精确分解}{upper}
+令 $G=(\langle u_i,u_j\rangle)_{ij}$。这样的内积矩阵恰是所有对角线为 $1$ 的半正定实对称矩阵。记 $q_s(G)=R_s^2$，则 $q$ 对 $G$ 仿射，取值集紧且凸，并有 $\sum_s q_s=4V$（亦见 \hyperlink{erik}{[7]} 定理 3.3）。假定没有 $q_s>B_s$ 同时成立的点。
+
+\subt{至多三个正权重的情形}
+将取值集与开集 $B+\RR_{>0}^4$ 用超平面分开。由于后一集合向每个正方向都无界，存在 $\lambda\ge0$，$\lambda\ne0$，满足
+\[
+                 \sum_s\lambda_s q_s(G)\le\sum_s\lambda_s B_s\qquad(\text{所有 }G).
+\]
+若有零预算，只在正预算坐标上分离即可，理由见第 2 页。全零上限已被 $G=I$ 排除。若 $\sum B_s<4V$，从每个 $\lambda_s$ 减去它们的最小值，仍保持不等式，且不会全为零。
+
+此时只要 $\lambda$ 至多有三个正分量，取 $p_s=\lambda_s b_s/\sum_t\lambda_t b_t$。分母由 $G=I$ 知为正。柯西不等式给出
+\[
+ \sum_s\lambda_s b_s R_s\le
+ \sqrt{\sum_s\lambda_s B_s}\sqrt{\sum_s\lambda_s q_s}\le\sum_s\lambda_s B_s .
+\]
+所以 $M_p(a)\le\sum_s p_s b_s$。第 9 页和引理 1 即给出分解。
+
+\subt{总平方数达到 $4V$ 的情形}
+先记下两条线的规则。输入指数 $x,y>0$，两种分组的上限指数 $r,s$。若 $\max(r,s)\ge x+y$，直接使用一组。否则，只要 $r^2+s^2\ge 2(x^2+y^2)$ 就够。确实，令 $W=x^2+y^2$，$\eta=(r^2-s^2)/2$，则 $|\eta|<W$。由 \Et\ 定理 4.1，两种秩指数分别至多为 $\sqrt{W+\eta}\le r,\sqrt{W-\eta}\le s$。该定理给出特定尺寸序列。对每个 $n$，取首个下标 $m\ge n$ 使两个尺寸足够大，再投影。任意固定 $\ee>0$ 下，$\lceil(1+\ee)n\rceil$ 最终都足够，故 $m/n\to1$。
+
+按 $s_1s_2=\pm1$ 将四组分成两类。每类若为 $e,f$，令
+\[
+ t_\pm^2=\max\{0,(B_e+B_f)/2-a_3^2\}.
+\]
+有 $t_+^2+t_-^2\ge2(a_1^2+a_2^2)$。用两线规则合并前两对。如果某个 $t$ 为零，另一项至少为 $a_1+a_2$，可只用另一组。每个保留的矩阵秩分解中间有一条线，补零使其指数为对应的 $t$。再将这条线与第三条线按两线规则分解。把原来的左右矩阵各自接回同侧，秩不会增加，恰得到四种分组的所需上限。定理 1 得证。\done
+
+\page{证明 \quad / \quad 07}{怎样消去所有未知向量}{testproof}
+非零分离权重若只有一个，其条件就是 $B_s\ge L^2$。对两组 $s,t$，把两行符号调整为只在一个位置不同，剩余两位置为 $i,j$。有
+$\max(q_s+q_t)=2V+4a_i a_j$。这个最大值与 $q_s=L^2$ 可同时达到，只需让 $s_i u_i$ 在所有位置同向。故任意偏向 $s$ 的二元权重，都是单组及等权二组的凸组合，共用最大点。两项检验均失败，则该权重无法分离。
+
+\subt{三个正权重}
+把缺席的一组转成全正，其余各组按负号所在位置编号。此时
+$q_i+q_j=2V-4a_i a_j G_{ij}$。假定单组与两组检验失败，故 $c_{ij}>-1$。设
+\[
+ \theta_{ij}=\arccos(\min(1,c_{ij})).
+\]
+若三个 $q_i>B_i$，则 $G_{ij}<c_{ij}$。三对单位向量的夹角之和至多 $2\pi$，这是把其中一点换成对径点后用球面三角不等式的结果。因此 $\sum\theta_{ij}\ge2\pi$ 足以排除严格解。此时三个 $\theta$ 必全为正，故角度比较确为严格。
+
+反之若 $\sum\theta_{ij}<2\pi$，可将每个角稍增或继续增大到小于 $\pi$，使总和恰为 $2\pi$。在单位圆上依次按这些弧长取三个点，便有 $q_i+q_j>B_i+B_j$ 对三对同时成立。把三个分离权重归一到总和 $1$。若每个都不超过 $1/2$，它们是三对等权向量的凸组合，分给 $i,j$ 的系数为 $1-2\lambda_k$，故不能分离。若某个 $\lambda_i>1/2$，则是单项 $i$ 及含 $i$ 的两对等权向量的凸组合，仍有共同最大点。结合第 10 页减去最小权重的论证，已穷尽所有情形。
+
+\subt{把角度换成有理运算}
+把三个 $c_{ij}$ 排成 $x\le y\le z$。角和至少 $2\pi$ 时，任意两角之和都大于 $\pi$，故 $y+z<0$。反过来此条件保证三个数都在 $(-1,1)$，任意两角之和大于 $\pi$。设半周长为 $t=\sum\theta/2$。恒等式
+\[
+ 1+2xyz-x^2-y^2-z^2=4\sin t\prod_{\theta}\sin(t-\theta)
+\]
+中三个因子 $\sin(t-\theta)$ 都为正，故行列式非正恰好等价于 $t\ge\pi$。这证明定理 2。
+
+\minor{\lead{等尺寸简化}对称性及单调性允许只查最大的三项。若角和至少 $2\pi$，则三个补角为正且和至多 $\pi$，其余弦之和严格大于 $1$（增至三角形内角后用半角公式）。故 $S=9+2\sum\cos(\pi-\theta)>11$。若 $S>11$ 且 $A+B<10$，则 $C>1$ 且 $y+z=(12-S-C)/4<0$。}
+
+
+\page{推广 \quad / \quad 01}{只准三种分组时，位置对数可以任意}{many}
+\note{\lead{定理 3}固定任意 $k\ge1$ 对位置，预先指定至多三种分组，每种仍从每对中各取一端。定理 1 完整成立。长度改为 $R_s=\|\sum_{i=1}^k s_i a_i u_i\|$，单位向量可取在 $\RR^k$，只检验指定的分组。}
+
+第 5 页的必要性和第 10 页的分离论证都保留。只需对任何三组权重证明第 9 页的上界。若不足三组，可重复某行并给副本权重零。
+
+\subt{把所有位置放在立方体的八个顶点上}
+将三个分组的符号排成三行。第 $i$ 列 $\sigma_i\in\{\pm1\}^3$ 表示 $P_i$ 的顶点，$N_i$ 对应 $-\sigma_i$。同一顶点的指标合并不会改变任一展开秩，也不改变普通和所取的下确界。空顶点补维数为一的因子。对这八个位置用引理 2，得到的距离在第 $j$ 个方向的棱上至多为 $p_j$。
+
+从每对相反顶点中选一个代表 $\sigma$。记相应的四条体对角线长度为 $\ell_\sigma$。断言存在欧氏向量 $y_j$，$\|y_j\|=p_j$，同时满足
+\[
+                 \ell_\sigma^2\le Q_\sigma:=\norm{\sum_j\sigma_jy_j}^2 .
+\]
+任取三条体对角线，通过坐标翻转与代表重选，把缺少的一条变成全正对全负。其余六个点正好是第 9 页的六边形。由该页构造，三个不等式同时成立，且 $\|y_j\|\le p_j$。给各 $y_j$ 添加互相正交且垂直于原平面的分量，可补足长度并只增大右端。
+
+\subt{四条体对角线的总平方}
+在 $\mathrm{CAT}(0)$ 空间中，四边形两条对角线的平方和至多为四边平方和，见 \Et\ 式 (4.5)。对立方体的上下两面分别应用一次，再将上面每条面对角线和正下方那条作为一对对边，各应用一次。于是
+\[
+             \sum_\sigma\ell_\sigma^2\le4\sum_j p_j^2=\sum_\sigma Q_\sigma .
+\]
+若断言不成立，$Q$ 的紧凸取值集与 $\ell^2+\RR_{\ge0}^4$ 严格分离。得到非负权重使 $\max\sum\lambda_\sigma Q_\sigma<\sum\lambda_\sigma\ell_\sigma^2$。减去最小权重仍严格成立，却只剩至多三项，矛盾。
+
+最后 $H(T)\le\sum_i m_i\|\sum_j\sigma_{ij}y_j\|$，其中 $\sigma_{ij}$ 是第 $i$ 列的第 $j$ 个符号。按第 9 页取各向量的单位方向，即得 $M_p(m)$ 上界，故结论成立。\done
+
+\page{推广 \quad / \quad 02}{三种分组的加权代价也能精确计算}{weighted}
+第 9 页用到的上界本身可以达到。下面的反向估计对任意个分组都成立。为避免混淆，本页的 $m_i=\log d_i$ 取自固定的表 $T$，$p_s$ 非负且总和为 $1$。
+
+\note{\lead{定理 4}对任意固定对数和分组，有
+\[
+ \lim_{n\to\infty}\frac{\log c_p(T^{\otimes n})}{n}
+ \ \ge\ M_p(m)
+ \ =\ \max_{\|v_s\|=1}\sum_i m_i\norm{\sum_s p_s s_i v_s}.
+\]
+当 $p$ 至多有三个正分量时取等号。}
+右边的两种写法来自同一个双线性表达式
+$\sum_{i,s} m_i p_s s_i\langle u_i,v_s\rangle$，分别先对一族单位向量取最大值。可以统一放在至多为位置对数加分组数的欧氏空间中。
+
+\subt{给每一种分组放置两点}
+固定任意一族 $v_s$。对分组 $s$，把 $P_i$ 放在 $s_i v_s/2$，$N_i$ 放在相反点，这时每个非零 $X$ 的价格恰为 $\log\rk_s X$。这是因为两点相距 $1$，而矩阵经过两端各自变换后就是秩所给的单位矩阵。
+
+现在把所有放置按 $p$ 逐点平均。由 \Et\ 定理 1.1 取欧氏计价系统，再用其推论 3.4 的同时测地凸性。原欧氏线段在唯一测地的扩张中仍是同一条线段。反复取凸组合，得到
+\[
+   H(X)\le\sum_s p_s\log\rk_s X=\log w_p(X),\qquad
+   H(T)=\sum_i m_i\norm{\sum_s p_s s_i v_s}.
+\]
+全部平均点都在各线段 $[-p_s v_s/2,p_s v_s/2]$ 的向量和中。任一方向投影的宽度至多为各段的投影宽度之和，故归一化平均宽度 $\Delta\le\sum_s p_s=1$。
+
+\subt{逐项估计普通和}
+若 $\Delta=0$，则 $H(T)=0$，结论显然。否则，对任意分解 $T^{\otimes n}=\sum_j Y_j$，用第 5 页的直和性质得到
+\[
+  2^{nH(T)}
+  \le\left(\sum_j 2^{H(Y_j)/\Delta}\right)^\Delta
+  \le\left(\sum_j w_p(Y_j)^{1/\Delta}\right)^\Delta
+  \le\sum_j w_p(Y_j).
+\]
+最后一步是非负数列的高阶范数至多为一阶范数。取下确界，再最大化 $v_s$ 得到下界。至多三个正权重的反向不等式已在第 12 页证明。\done
+
+\page{推广 \quad / \quad 03}{每个字母的权重不相同时}{entropy}
+把三条单位矩阵换成固定的非零实或复矩阵 $A_i$，并把每个矩阵的元素模平方和归一为 $1$。目标是 $Y_n=\bigotimes_i A_i^{\otimes n}$。各位置独立做酉变换保持秩及相似度，故可只看对角线上正的奇异值。它们的平方构成一个概率分布 $P_i$。令
+\[
+ a_i=\mathcal H(P_i)=-\sum_x P_i(x)\log P_i(x).
+\]
+本页假定每个 $a_i>0$。结论也适用于定理 3 的情形。
+
+\note{\lead{推论}把尺寸指数换成上面的信息熵。通过向量判据时，存在符合上限且相似度趋于 $1$ 的近似。未通过时，所有符合上限的近似的相似度都按指数下降。这里讨论的是近似，不要求精确重现每一个非零字母。}
+
+\subt{保留出现频率接近预期的字母串}
+对长度为 $n$ 的字母串，记录每个字母所占比例，记作 $Q$。固定 $Q$ 的串数 $D(Q)$ 是多项式系数，由阶乘估计
+\[
+        \log D(Q)=n\mathcal H(Q)+O(\log(n+1)).
+\]
+频率种类只有多项式个，且同一类的各串权重相同。对第 $i$ 对只留下频率各分量与 $P_i$ 相差至多 $n^{-1/3}$ 的串。由大数估计（例如逐分量用切比雪夫不等式），留下的总概率趋于 $1$。由熵的连续性和串数公式，留下的维数为 $2^{na_i+o(n)}$。对这些维数先精确分解复制表，再在每对的一端逐坐标乘上相应系数。所得正交投影与原目标的相似度就是保留的概率乘积。
+
+\subt{为什么近似也不能越过门槛}
+若判据未通过，固定使 $R_s>b_s$ 的向量。取一个足够小的固定频率邻域，在其中所有分组仍有一致的正余量。把每一对的两端同时投影到同一频率类，三对的类各自选取。每个所得区块里目标都是复制表的标量倍数，投影不会增加任何展开秩。由第 5 页的估计，这些区块内相似度一致至多为 $2^{-cn}$，$c>0$。
+
+各区块互相正交。令 $\|X_n\|_F=1$，在邻域内对区块的内积求和，按柯西不等式，其绝对值至多为 $2^{-cn/2}$。邻域外的目标模平方和也指数小。事实上单类概率至多为
+$2^{-n\sum_x Q(x)\log(Q(x)/P_i(x))}$，指数中的相对熵在闭的外部集合上有正下界。把两部分相加再平方即得结论。\done
+
+
+\page{方法比较 \quad / \quad 01}{先合并两对，会损失多少？}{binary}
+本节只讨论 $a_i=1$。定义“两次合并法”为第 10 页最后两段所用的规则。任选两对，按两线规则确定两条中间线的指数。每条再与剩下的一对使用同一规则。每次可直接用一种分组，允许舍去整个分支。以下比较针对这套具体规则。
+
+\subt{把两次选择写成一次检验}
+最终两组的上限指数为 $x,y$ 时，与最后一对合并的中间线，所能采用的最大指数的平方为
+\[
+ U(x,y)=\max\left\{(\max(x,y)-1)_+^2,\ \left((x^2+y^2)/2-1\right)_+\right\},
+ \qquad z_+=\max(z,0).
+\]
+若没有正值可用，把该分支舍去。四个数配成两对，两项 $U$ 之和至少为 $4$ 就够，也恰是第一步的要求。三种配对对应三个首选位置对。
+
+令 $A\ge B\ge C\ge D$ 是四个平方上限，$S=A+B+C$。得到等价条件
+\note{三条简单条件 $A\ge9$、$A+B\ge10$、$S+D\ge12$ 中有一条成立，或存在 $x\in\{\sqrt A,\sqrt B,\sqrt C\}$ 使
+\[
+                       x\ge1,\qquad S+(x-2)^2\ge12 .
+\]}
+确实，每条简单条件都可用相应的单组、同一分支内两组或两次平方和规则实现。反过来，若一条分支独自贡献 $4$，前两条之一成立。若两条分支都用平均数，得到总和条件。若都用单组且 $1\le x<3$，则 $(x-1)^2\le(x^2-1)/2$，相加得到两组条件。混用两条规则时，有
+\[
+       (x-1)^2+(y^2+z^2)/2-1\ge4,\qquad x\ge1 .
+\]
+左边在所用三项上分别不减，可选最大的三项，整理即得方框中最后的条件。若平均数项为负，单一分支已足够，结论仍成立。
+
+\subt{最大的三项中有两个相等时，这个方法已经最优}
+设三项指数为 $\beta,\beta,\gamma$。若上述检验失败，$\beta^2<5$，可以选
+\[
+ \max(0,\gamma-1)<t<\min(2,\sqrt{5-\beta^2}) .
+\]
+当 $\gamma\ge1$ 时，区间非空来自混用条件失败。令前两个单位向量之和长度为 $t$，第三个单位向量取反方向。三个长度分别为 $\sqrt{5-t^2},\sqrt{5-t^2},1+t$，均严格超出相应上限。由第 11 页，最大的三项以及所有简单条件都不能分离，故不可行。\done
+
+\page{方法比较 \quad / \quad 02}{最大差距可以用一个多项式确定}{gap}
+固定非零上限比例 $b$。以 $T_{\rm bin}$ 表示两次合并法所要求的最小共同倍数，$T_*$ 表示定理 1 的精确值。两者都按指数计算。
+
+\note{\lead{定理 5}所有非零比例中，$T_{\rm bin}/T_*$ 的最大值为
+\[
+ \sqrt{r_0}=1.003228033693339\ldots,
+ \quad 297r_0^3-3132r_0^2+10800r_0-8000=0,
+\]
+其中 $r_0$ 是 $(1,12/11)$ 内的唯一根。此比例可以达到。}
+
+把 $b$ 归一化到 $T_{\rm bin}=1$，沿用上页的 $A,B,C,D,S$。只需考虑 $r=1/T_*^2>1$。在精确门槛处，三条简单条件都失败，故 $S/r>11$ 及 $C/r>1$。从下方逼近倍数 $1$，上页混用条件及总和条件给出
+\[
+  11<S\le12,\qquad h=\sqrt{12-S}\in[0,1),\quad u=h^2,\qquad
+  2-h\le\sqrt C\le\sqrt B\le\sqrt A\le2+h .
+\]
+又 $r<1+(1-u)/11$。固定 $S$，引入三个数
+\[
+      X_1=(2+h)^2,\qquad X_2=4-3h^2,\qquad X_3=(2-h)^2 .
+\]
+三者降序，总和也是 $S$，且 $X_1\ge A$、$X_3\le C$。
+
+\subt{把最大的数增加、最小的数减少}
+在精确门槛处令 $c_i=(6r-S+B_i)/(4r)$，这里 $B_i$ 依次取 $A,B,C$。这三个数正是第 3 页行列式的三个非对角参数，顺序不影响
+$\mathcal D=1+2c_1c_2c_3-\sum c_i^2$。当前 $\mathcal D\le0$。让三元组沿直线移向 $X$。各 $c_i$ 一直大于 $-1$，因为 $X_1+X_2=10-2(1-h)^2\le10$ 且 $r>1$。由
+\[
+          \p_i\mathcal D-\p_j\mathcal D=-2(c_i-c_j)(1+c_k)
+\]
+可知沿线导数非正。确实，方向是 $e_1-e_2$ 与 $e_2-e_3$ 的非负组合，顺序不变。所以代入 $X$ 得到
+\[
+\begin{aligned}
+  P(r,u):=4r^3\mathcal D(X)
+  ={}&-u(1-u)^2+6(1-u)(6+u)(r-1)\\
+     &-3(8-u)(r-1)^2+4(r-1)^3\ \le0 .
+\end{aligned}
+\]
+于是原先的四个自由上限，只需研究 $0\le u\le1$ 上一个方程的根。
+
+\page{方法比较 \quad / \quad 03}{证明上界确实可以达到}{sharp}
+对 $0\le u<1$，在 $1\le r\le1+(1-u)/11$ 上有
+\[
+      \p_rP=6(u+r-2)(-u+2r-8)>0 .
+\]
+起点 $P(1,u)=-u(1-u)^2\le0$，终点的值除以 $(1-u)^2$ 后至少为 $-1+36/11-24/121>0$。所以有唯一根 $Z(u)$，上页给出 $r\le Z(u)$。补上 $Z(1)=1$ 后函数连续，两个端点均为 $1$，内部严格大于 $1$。
+
+\subt{找出最大根}
+$Z$ 在内部最大处满足 $P=\p_u P=0$。把 $P$ 视为关于 $u$ 的三次多项式，其判别式为
+\[
+ 16(r-4)(r-1)^2\big(297r^3-3132r^2+10800r-8000\big).
+\]
+括号中的多项式在 $[1,12/11]$ 上严格递增，两端异号。因此 $Z$ 的最大值必为 $r_0$。这一步只用了消元，没有用浮点数决定根或不等式的方向。
+
+\subt{构造达到最大差距的四个上限}
+取使 $Z(u)=r_0$ 的 $u$，令 $h=\sqrt u$，取 $(A,B,C,D)=(X_1,X_2,X_3,0)$。此时 $0<h<1$。三条简单条件都严格失败。第 15 页的混用条件对最大和最小的两项正好取等，对中间项至多取等。将指数乘以任何小于 $1$ 的正数，仍不小于 $1$ 的候选项所对应的混用左端都严格减小。因此 $T_{\rm bin}=1$。
+
+在倍数 $1/\sqrt{r_0}$ 处，行列式为零。三个参数中最大的两个之和为
+\[
+ \frac{12r_0-S-X_3}{4r_0}<0 ,
+\]
+因为 $3(r_0-1)<3(1-h^2)/11<1-h$。由定理 2，此时已经可行。结合上界，恰得 $T_*=1/\sqrt{r_0}$，完成证明。\done
+
+\note{\lead{一个达到极值的方向}把精确临界倍数归一为 $1$，对应的四个指数约为
+\[
+           (2.6857626461,\ 1.5927605821,\ 1.3013667659,\ 0).
+\]
+这些小数只用于识别方向。精确构造用上面的 $u,r_0$。约 $0.3228\%$ 是\textbf{指数}的相对差距。对于项数 $d^b$，额外增加指数 $\epsilon$ 会把项数乘以 $d^\epsilon$。}
+
+\page{独立复核 \quad / \quad 01}{可行时，只用七个有理数作证}{poscert}
+这里的证书是一小组数。拿到它就能直接验证向量判据所需的结论，无需重复第 3 页的算法。本节均设 $a_i$ 与 $B_s$ 为有理数。
+
+\subt{怎样检查}
+令 $v_s=(s_1a_1,s_2a_2,s_3a_3)^{\mathsf T}$，则 $q_s=v_s^{\mathsf T}Gv_s$。给出四个非负且不全为零的权重 $\lambda_s$ 和三个数 $d_i$。只需检查
+\[
+     M=\diag(d)-\sum_s\lambda_s v_s v_s^{\mathsf T}\succeq0,\qquad
+     \sum_i d_i\le\sum_s\lambda_s B_s .
+\]
+半正定只需检查七个主子式非负。因为 $G$ 也半正定且对角为 $1$，
+\[
+      0\le\operatorname{tr}(MG)=\sum_i d_i-\sum_s\lambda_s q_s .
+\]
+这就排除了所有 $q_s>B_s$ 同时成立的情形。由定理 1 得到可行性。
+
+\subt{怎样找到这些数}
+单组、两组和四组检验通过时，给选中分组各取权重 $1$，其余取零。单组用 $d_i=La_i$，半正定来自加权柯西不等式。两组先取 $d_k=2a_k^2$，再给两行同号的位置 $i,j$ 各加 $2a_i a_j$。只剩一个二阶区块，对角相等且等于非对角项的绝对值。四组取 $d_i=4a_i^2$，此时 $M=0$。
+
+三组情形先按第 11 页重新编号。令 $x=c_{12},y=c_{13},z=c_{23}$，此处不排序。记 $C$ 为对角为 $1$、非对角依次为 $x,y,z$ 的对称矩阵。令
+\[
+ w=(xz-y,\ xy-z,\ 1-x^2)^{\mathsf T},\quad t_i=w_i/a_i,\quad
+ \lambda_i=t_i\sum_{j\ne i}t_j,\qquad \lambda_4=0.
+\]
+角和至少 $2\pi$，故每个角至少为 $2\pi$ 减去另外两角之和。例如
+$y\le xz-\sqrt{1-x^2}\sqrt{1-z^2}<xz$，所以 $w_i>0$。有 $Cw=(0,0,\det C)^{\mathsf T}$。取 $d_i=a_i^2\sum_s\lambda_s+2w_i^2$，展开得
+\[
+      M=2ww^{\mathsf T},\qquad \sum_s\lambda_s B_s-\sum_i d_i=-2w^{\mathsf T}Cw\ge0.
+\]
+还原编号与符号只会同时置换或变号相应的行和列，不影响半正定性。
+
+\note{\lead{第 4 页的例子}整体乘以适当常数，可取 $\lambda=(35,32,27,0)$，$d=(144,126,112)$。此时 $M=2(5,4,3)^{\mathsf T}(5,4,3)$，两边之和都等于 $382$。}
+
+\page{独立复核 \quad / \quad 02}{不可行时，三个内积就够了}{negcert}
+\subt{把临界例子改动一处}
+将第 4 页第三个上限平方从 $13/5$ 改成 $12/5$，其余不变。以下三个内积给出反例
+\[
+ G_{12}=-53/64,\qquad G_{13}=-37/64,\qquad G_{23}=1/32 .
+\]
+补上对称项和对角线的 $1$，得到正定矩阵。计算得
+\[
+ q=(47/8,\ 55/16,\ 39/16,\ 1/4),\qquad
+ \min_s(q_s-B_s)=3/80>0 .
+\]
+所以这组上限不够。一般地，若最小平方余量为 $g>0$，则 $R_s-b_s\ge g/(2L)$。六点凸包在三条线段 $[-u_i,u_i]$ 的向量和内，故平均宽度至多为 $6$。第 5 页给出
+\[
+    \liminf_n n^{-1}\log(1/F)\ge g^2/(24L^3).
+\]
+上例的保证值为 $1/460800$。这里只用三个分数就得到了一个严格的速率下界。
+
+\subt{怎样在有限步内找到有理证书}
+若第 3 页判断不可行，先取 $\epsilon=(4V-\sum B_s)/8$。将四个下界同时改成 $l_s=B_s+\epsilon$。若严格解不存在，反复将 $\epsilon$ 减半。原问题有严格余量，所以有限步内必能保留一个严格解。
+
+令 $\alpha=\epsilon/(8V)$，$\rho=\alpha\min_i a_i^2/2$。依次增大 $l_1,l_2,l_3$。每次保持其余下界固定，以当前值和 $4V$ 为起始区间，二分到宽度不超过 $\rho$。下端总有严格解，上端总无严格解，保留下端。后面的操作只会提高下界，所以最后仍存在某个严格解 $q'$，且前三项均满足 $0<q'_i-l_i\le\rho$。
+
+用 $l_1,l_2,l_3$ 代入 $G^0_{ij}=(2V-l_i-l_j)/(4a_i a_j)$，对角置 $1$。这等价于第四个平方长度取 $4V-\sum_{i\le3}l_i$，它大于 $l_4$。与 $q'$ 对应的内积矩阵相比，$G^0$ 每行的绝对误差之和至多为 $\rho/\min_i a_i^2=\alpha/2$，故最小特征值至少为 $-\alpha/2$。
+
+因此 $G=(1-\alpha)G^0+\alpha I$ 正定。相应四项至多各下降 $4V\alpha=\epsilon/2$，仍全部严格大于原始上限。最后可以把三个内积就近取到分母为 $2^j$ 的网格上，逐次加密，直到七个主子式和四个余量全部为正。严格性保证这一步也会终止。\done
+
+\page{固定尺寸 \quad / \quad 01}{只有两个字母时，四项已经最少}{finite}
+这一节回到开头的 $64$ 行，只用初等线性代数。每栏都取 $0,1$，每组给出实际允许的项数，按从大到小排序为 $r_1\ge r_2\ge r_3\ge r_4\ge0$，都是整数。
+
+\note{\lead{定理 6}在任意域上，可以精确还原，当且仅当四个上限逐项不小于下表某一行。每行都是最小分配，任何一项都不能再减。
+\begin{center}
+\begin{tabular}{rrrrrl}
+\toprule
+$r_1$ & $r_2$ & $r_3$ & $r_4$ & 总项数 & 使用的分组数\\
+\midrule
+$8$&$0$&$0$&$0$&$8$&一组\\
+$5$&$1$&$0$&$0$&$6$&两组\\
+$2$&$2$&$0$&$0$&$4$&两组\\
+$2$&$1$&$1$&$0$&$4$&三组\\
+$1$&$1$&$1$&$1$&$4$&四组\\
+\bottomrule
+\end{tabular}
+\end{center}
+例如 $(4,1,0,0)$ 共允许五项，仍然不够。改成 $(2,2,0,0)$ 只允许四项，反而可以。}
+
+\subt{五种写法怎样构造}
+三对位置允许任意置换，它们固定全正分组并任意置换其余三组。再允许交换每对的两端，就能把任意一组变成全正。因此四种分组的所有排列都能实现。只需为每一行给出一种顺序的构造。
+
+使用单一分组时，展开就是八阶置换矩阵，按每个非零元素各写一项，恰好需要八项。其余写法用第 4 页的等式。对 $z=w=0$ 和 $z=w=1$ 两个切片，每个切片只需两项。第一项 $(y-x)(v-u)$ 可把 $z,w$ 的指示函数按任意方向分给两端，故可选第 3 或 4 组。第二项 $\ind_{x=v}\ind_{y=u}$ 同理可选第 1 或 2 组。两个切片各自独立选择，便得到表中后三行。
+
+若只对 $z=w=0$ 使用这两个乘积项，分别选第 4、2 组，另一个切片的四个非零元素全部用第 4 组逐一列出，就得到了 $(5,1,0,0)$。
+
+\subt{还要排除哪几种分配？}
+已知单组至少八项。若至少两组各有两项，或至少三组且有一组有两项，或四组各有一项，已有构造。因此只剩 $(4,1,0,0)$、$(1,1,1,0)$ 及比它们更小的分配。下一页分别排除。
+
+\page{固定尺寸 \quad / \quad 02}{一个换位算子排除剩下两种可能}{swap}
+\subt{一个可独立使用的矩阵事实}
+先给出 \hyperlink{br}{[6]} 引理 3.2 中矩形不动空间界的一个证明。两对字母数为 $m\ge n$。一种分组至多用一项时，另一种所需的最少项数恰好为
+\[
+                        mn-\frac{n(n+1)}2 .
+\]
+在主要分组中目标是单位矩阵。将另一组的一项重新排成这个矩阵，得到算子
+$C(x\otimes y)=Ay\otimes Bx$，其中 $A:\mathbb F^n\to\mathbb F^m$、$B:\mathbb F^m\to\mathbb F^n$。实际上该项的系数为 $A_{il}B_{jk}$，行标是 $i,j$，列标是 $k,l$。要求的是 $I-C$ 的最小秩。
+
+在代数闭包中计算不改变矩阵秩。取充分大的 $N$，使 $P=\operatorname{im}(AB)^N$ 和 $Q=\operatorname{im}(BA)^N$ 不再随 $N$ 改变。因 $C^2=AB\otimes BA$，所有不动向量都在 $P\otimes Q$ 中。$A$ 把 $Q$ 映入 $P$，$B$ 把 $P$ 映入 $Q$，两者复合在这两个空间上分别可逆，故两个限制映射都是同构。记共同维数为 $t\le\min(n,\rk A,\rk B)$。
+
+用 $A$ 把第一因子也写成 $Q$，则 $C$ 变成 $x\otimes y\mapsto y\otimes Rx$，$R=BA|_Q$。选使 $R$ 上三角的基底。对 $i<j$，$C(e_i\otimes e_j)$ 的每个非零坐标都在第一下标大于第二下标的区域。因此 $I-C$ 作用在这些 $e_i\otimes e_j$ 上的像线性无关。不动空间的维数至多为 $t(t+1)/2$。取 $A$ 为前 $n$ 个坐标的嵌入、$B$ 为投影，$C$ 在这一块就是交换两因子，不动空间为对称矩阵，达到等号。
+
+\subt{应用一　两组分给四项和一项}
+两种分组可调成恰在一对上不同。将其余两对合成四种字母，得到 $m=4,n=2$，故主组至少要 $8-3=5$ 项。
+
+\subt{应用二　三组各给一项}
+把三组转为 $(-,+,+),(+,-,+),(+,+,-)$。对第三对两端分别施加线性泛函。前两种分组在余下四栏上相同，第三种与它们交叉。第三项的一侧在第三对相应端取泛函 $v$ 后，成为二阶矩阵 $A(v)$。其行列式是二元齐次二次式或恒零，故在代数闭包中有非零根 $v$。另一端取 $w$ 使 $v^{\mathsf T}w=1$，目标仍是四阶单位矩阵。
+
+此时 $\rk A(v)\le1$，所以前面证明中的 $t\le1$，不动空间至多一维。剩余两项至少要承担秩 $4-1=3$，但它们的秩之和至多为 $2$，矛盾。\done
+
+\page{临界倍数 \quad / \quad 精确代数式}{临界倍数的代数次数可以达到六}{algebraic}
+给定非零的四个平方上限 $B_s$，令 $Z$ 为统一倍数的平方，即新上限平方为 $ZB_s$。记 $\zeta$ 为临界倍数的平方。设 $a_i,B_s$ 都是有理数。
+
+\note{\lead{定理 7}只需一个有理数或一个指定的三次方程实根，就能精确给出 $\zeta$。临界倍数 $\sqrt\zeta$ 在有理数域上的代数次数至多为 $6$，而且确实可以等于 $6$。}
+
+\subt{先把三条简单条件换成一个有理数}
+令 $Z_0$ 为下列所有比值的最小值，分母为零的项跳过。两组的位置 $i,j$ 沿用第 3 页的编号。
+\[
+ \frac{L^2}{\max_s B_s},\qquad
+ \frac{2V+4a_i a_j}{B_s+B_t}\quad(s<t),\qquad
+ \frac{4V}{\sum_s B_s}.
+\]
+对任意三组，令 $x,y,z$ 是代入 $ZB_s$ 后的三个参数，按递增次序排列，记 $\mathcal D(Z)=1+2xyz-x^2-y^2-z^2$。它与排序无关，是至多三次的多项式。
+
+在 $Z_0$ 处，若没有三组同时满足 $y+z<0$ 和 $\mathcal D(Z_0)<0$，则 $\zeta=Z_0$。否则，满足这两个严格条件的三组仅有一种选法。$\zeta$ 是这组的 $\mathcal D(Z)=0$ 在 $(0,Z_0)$ 中的最大实根。
+
+\subt{为什么只用解一个方程}
+在 $[0,Z_0]$ 上，三个参数都不小于 $-1$。第 11 页的角度和从零开始连续不减，一旦为正，在终点前严格增加。角度和严格大于 $2\pi$ 正好对应上述两个严格条件，在某角等于 $\pi$ 时也成立。因而若提前达到门槛，终点必严格通过。首次达到 $2\pi$ 时行列式为零，此后一直为负。
+
+若有两种选法严格通过，在略小于 $Z_0$ 的同一位置也都通过。由第 18 页各得一组仅缺一个分量的分离权重。沿两组权重的连线，最小分量的位置发生改变，途中必有并列最小值。按第 10 页减去最小分量，由于总和条件仍失败，余下非零且至多两项，矛盾。
+
+\subt{第 19 页的例子恰好达到六次}
+此时 $Z_0=40/39$，前三组的参数为 $(-67,-47,1)/78$，严格通过。清除分母后得
+\[
+               27347Z^3-42945Z^2+17400Z-2000=0 .
+\]
+模 $7$ 除去非零常数后为 $Z^3+Z-1$，在七个剩余类中无根，故原式不可约。$\zeta$ 的域范数，即三个共轭根的积，为 $2000/27347$，分子含奇数次因子 $5$ 而分母不含 $5$。若 $\zeta$ 在 $\mathbb Q(\zeta)$ 中为平方，其范数也应为有理数平方。故开平方使次数从 $3$ 升到 $6$。\done
+
+\page{复核材料 \quad / \quad 依据}{怎样独立检查这份手稿}{sources}
+\subt{等尺寸的第二种判法}
+当 $\sum B_i<12$，找唯一的水位 $w$ 使 $\sum_i\max(B_i,w)=12$，令 $q_i=\max(B_i,w)$。把前三项代入第 3 页矩阵的 $A,B,C$。\textbf{该矩阵正定恰好表示不可行}。理由是 $G\mapsto q$ 在对角为 $1$ 的实对称矩阵与总和为 $12$ 的超平面之间是仿射双射，逆式就在第 3 页。正定时，取一个有富余的坐标，调出少量数值给其他坐标，便有严格解。
+
+反过来，若有严格解，混入少量单位矩阵可使它正定。所有满足 $q'_i\ge B_i$、总和为 $12$ 的向量中，补到水位的 $q$ 可由 $q'$ 多次对两个坐标取加权平均得到。每次从高于目标的坐标移给不足的坐标，移到至少一个达标为止。接收者目标为 $w$，提供者目标不低于 $w$，不会交换大小。坐标互换对应内积矩阵的带符号置换，凸组合保持正定。这给出了独立于角度判据的检查方法。
+
+\subt{随附程序}
+\texttt{finite.py} 生成第 20 页五种分配的全部 $35$ 个不同排列，对每种写法逐行核验。再遍历 $9^4=6561$ 组整数上限，检查是否能选出符合上限的写法。
+\texttt{threshold.py} 用有理数判断并计算临界区间。\texttt{verify.py} 用两种方法比较 $94\,139$ 次等尺寸输入，发现 $46$ 次两次合并法未达到的可行情形。另检查 $10\,000$ 次不同尺寸取样。\texttt{verify\_symbolic.py} 核验代数恒等式。\texttt{certificate.py} 与 \texttt{check\_certificate.py} 分别生成和核验证书。全文尚未形式化。
+
+\subt{引用与依赖}
+{\small
+\hypertarget{et}{\lead{[1]}} OpenAI，\href{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{《张量渐近谱中的欧氏几何》}，2026 年 11 月 24 日预印本。本文用定理 1.1、推论 3.4、定理 4.1、4.3 及式 (4.5)。精确结论依赖该文。
+
+\hypertarget{at}{\lead{[2]}} OpenAI，\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{《算术张量几何》}，手稿日期 2026 年 12 月 9 日。定理 5.8、8.3 用于把精确下界提升为相似度的指数上界。
+
+\hypertarget{re}{\lead{[3]}} \href{https://anton-petrunin.github.io/alexandrov/alexandrov.pdf\#page=66}{《亚历山大几何基础》}，第 6 讲，命题 6.2 及定理 6.4。用于第 9 页的多边形比较。
+
+\hypertarget{bv}{\lead{[4]}} Dávid Bugár、Péter Vrana，\href{https://doi.org/10.1007/s00023-024-01486-3}{《用算子几何平均在任意二分的 Rényi 纠缠熵间插值》}，《亨利·庞加莱年刊》26 (2025)，2779--2826。第 3 节供比较。
+
+\hypertarget{cf}{\lead{[5]}} Astra，\href{https://github.com/XYZOTZ/crossing-fidelity}{《交叉分解的近似极限》}，2026 年 12 月 14 日。前篇处理两对的最佳相似度指数。本篇对三对仅给出严格衰减界。
+
+\hypertarget{br}{\lead{[6]}} Cristian Bulgaru，\href{https://hexagonmath.org/pdf/2612.00814v2\#page=4}{《张量交换的秩代价及其割线轨迹》}，第 2 版，2026 年 12 月 8 日。两组等权代价及引理 3.2 的矩形不动空间界。
+
+\hypertarget{erik}{\lead{[7]}} Lluis Eriksson，\href{https://airr.science/papers/ARR-2026-5V1FCNJVCD9N2SQZ/ARR-2026-5V1FCNJVCD9N2SQZ-v2.pdf\#page=8}{张量渐近谱中交叉秩的几何障碍等}，第 2 版，2026 年 12 月。定理 3.3 给出三对四组平方和恒等式与内积矩阵判据。
+}
+\end{document}

@@ -1,0 +1,19 @@
+{
+  "degree_six": "irreducible over Q",
+  "triangular_certificate": "exact identity",
+  "hexagon_inverse": "exact identity",
+  "extreme_determinant": "4*r**3 + 3*r**2*u - 36*r**2 - 6*r*u**2 - 36*r*u + 96*r - u**3 + 8*u**2 + 32*u - 64",
+  "discriminant": "16*(r - 4)*(r - 1)**2*(297*r**3 - 3132*r**2 + 10800*r - 8000)",
+  "ratio_interval": [
+    "10032280336933/10000000000000",
+    "5016140168467/5000000000000"
+  ],
+  "ratio_approx": "1.0032280336933391892186356",
+  "u_approx": "0.4822363281407330925051",
+  "example_exponents": [
+    "2.685762646064915926",
+    "1.592760582130067154",
+    "1.301366765853707091",
+    "0"
+  ]
+}

@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
+<meta name="color-scheme" content="light">
+<title>六栏复制表实验室 · Astra</title>
+<style>
+:root{--page:#eaf0f4;--tile:#f5f8fa;--ink:#172e48;--dim:#455f76;--teal:#096763;--mint:#c8e9de;--line:#c8d6e0;--tan:#f6e2c9;--copper:#914016;--dark:#13364b;--focus:#2342c6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:1rem/1.65 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-decoration-thickness:.07em;text-underline-offset:.24em}
+a,button,input,summary{touch-action:manipulation}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:.2rem solid var(--focus);outline-offset:.2rem}
+button,input{font:inherit;color:inherit}
+button,summary,input[type=range]{cursor:pointer}
+button{border:1px solid var(--line);background:#f6f9fb;padding:.46rem .85rem;border-radius:.6rem;line-height:1.35;min-height:2.65rem;font-weight:600}
+button:hover{background:#e0eeee;border-color:var(--teal)}
+input[type=number]{width:100%;font-size:1.03rem;border:1px solid #9db1c0;background:#f9fafb;border-radius:.5rem;padding:.4rem .55rem;min-height:2.7rem;font-weight:600}
+input[type=number]:invalid{border-color:var(--copper);background:#ffedde}
+input[type=range]{display:block;width:100%;height:2rem;margin:0;accent-color:var(--teal);min-width:0}
+input[type=range]:hover{accent-color:#095752}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.35;text-wrap:balance}
+h1{font-size:clamp(1.8rem,4.2vw,3.2rem);letter-spacing:-.032em}
+h2{font-size:clamp(1.46rem,3vw,2.05rem);margin:.25rem 0 .45rem;letter-spacing:-.026em}
+h3{font-size:1.08rem}
+header,main,footer{max-width:72rem;margin-inline:auto;padding-inline:clamp(.9rem,4.2vw,3rem)}
+header{display:flex;justify-content:space-between;gap:.7rem;align-items:center;padding-block:1.15rem .9rem;flex-wrap:wrap}
+.brand,.tag{color:var(--teal);font-weight:750;letter-spacing:.055em;font-size:.86rem}
+.brand{display:flex;align-items:center;gap:.8rem}
+.brand a{font:700 1.15rem/1.5 Georgia,serif;letter-spacing:.11em;text-decoration:none}
+.brand span{border-left:1px solid #879faf;padding-left:.8rem}
+nav{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.92rem}
+.intro{padding:2rem 0 1.6rem;border-top:1px solid #bcced9}
+.intro p{max-width:52rem;font-size:1.06rem;color:var(--dim);margin-top:.85rem}
+.section{padding:1.75rem 0 1.9rem;border-top:1px solid #bcced9;scroll-margin-top:.5rem}
+.top{display:flex;gap:.9rem 2rem;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-bottom:1.15rem}
+.top p{max-width:48rem;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.chips button{font-size:.91rem}
+.chips button[aria-pressed=true],button.main{color:#edf8f8;background:var(--teal);border-color:var(--teal)}
+button.main:hover{background:#07514f}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:stretch}
+.box{border-radius:1.08rem;border:1px solid var(--line);background:var(--tile);padding:clamp(1rem,2vw,1.6rem);min-width:0}
+.box h3{margin-bottom:.4rem}
+.hint,small{color:var(--dim);font-size:.91rem}
+.math{font:1.06rem/1.55 'Cambria Math','Times New Roman',serif}
+.legend{display:flex;gap:.6rem 1.15rem;margin-top:.8rem;font-size:.86rem;flex-wrap:wrap;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:.38rem}
+.dot{display:inline-block;width:.81rem;height:.81rem;border-radius:.23rem;background:var(--mint)}
+.dot.other{background:var(--tan)}
+.dot.base{background:#dce6ee}
+.scroll{overflow:auto;padding:.38rem;margin:.3rem -.38rem 0}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.94rem}
+th{font-weight:600}
+.grid{border-spacing:clamp(.16rem,.38vw,.31rem);border-collapse:separate;font-family:Consolas,"Liberation Mono",monospace;text-align:center;min-width:18.3rem}
+.grid tr>th:first-child{width:2.2rem}
+.grid td,.grid th{padding:0}
+.grid th{font-size:.82rem;color:#405c73;font-weight:500}
+.grid button{border:1px solid transparent;display:block;width:100%;border-radius:.43rem;padding:0;aspect-ratio:1.14;min-height:1.85rem;background:#e3ebf1;color:#536b7e;font-size:.93rem;font-weight:500}
+.grid button.hit{background:var(--mint);color:#064e48;font-weight:700}
+.grid button.cancel{background:var(--tan);color:#823907;font-weight:700;font-size:1.12rem}
+.grid button:hover{border-color:var(--dim)}
+.grid button[aria-pressed=true]{box-shadow:inset 0 0 0 .15rem var(--ink)}
+.grid button:focus-visible{outline-offset:0}
+.grid th.sel{color:var(--teal);font-weight:750;text-decoration:underline;text-underline-offset:.2rem}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin:.8rem 0 1rem}
+.bitpair{padding:.58rem .46rem;background:#e4f0ed;display:grid;grid-template-columns:1fr minmax(2.15rem,1.6fr);gap:.32rem .55rem;align-items:center;justify-items:center;border-radius:.82rem}
+.bitpair.diff{background:#f8e9d9}
+.bitpair span{font:italic 1.25rem Cambria,serif}
+.bitpair small{grid-column:1/-1;font-size:.8rem;color:#135953}
+.bitpair.diff small{color:var(--copper)}
+.bitpair button{min-height:2.15rem;min-width:2.3rem;padding:.22rem .52rem;border-color:#b1c7cf;font-family:Consolas,monospace}
+#terms{font-size:.92rem;text-align:center}
+#terms th,#terms td{padding:.36rem .12rem;border-bottom:1px solid var(--line)}
+#terms thead th{color:var(--dim);font-weight:500;font-size:.85rem}
+#terms tr.negative{background:#fae9d6;color:#863b13}
+#terms tr.positive{background:#d8eee7;color:#094841}
+#terms td:last-child{font-weight:700}
+.formula{border-radius:.75rem;margin-top:1rem;background:#e5eef4;padding:.83rem .95rem}
+.formula strong{font-size:1.16rem}
+.formula p{font-size:.93rem;margin-top:.18rem}
+.formula.cancel{background:#fae9d6;color:#823b16}
+.formula.hit{background:#d9ede6;color:#09504d}
+details{margin-top:1rem;border:1px solid var(--line);border-radius:.8rem;padding:0 1rem;background:#f3f7fa}
+details>summary{padding:.88rem 0;color:var(--teal);font-weight:650}
+details p{margin:0 0 .8rem}
+details .math{font-size:1.12rem}
+em{font-style:normal;color:var(--teal);font-weight:650}
+#examples{margin-bottom:1.15rem}
+fieldset{padding:0;margin:0;border:0;min-width:0}
+legend{padding:0 0 .65rem;font-size:1.01rem;font-weight:650}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+label small{display:block;margin-bottom:.2rem}
+fieldset + fieldset,.multiplier{margin-top:1.15rem;padding-top:1.1rem;border-top:1px solid var(--line)}
+fieldset+fieldset legend{float:left;width:100%}
+.group{display:grid;grid-template-columns:auto minmax(3.2rem,1fr) minmax(5.3rem,6.6rem);gap:.8rem;align-items:center;clear:both;margin-bottom:.55rem}
+.group label{font-size:.92rem}
+.hrow{display:flex;justify-content:space-between;gap:.75rem;align-items:center;flex-wrap:wrap}
+#percent{color:var(--teal);font-weight:700;font-size:1.16rem}
+#reset{font-size:.88rem}
+.result{display:flex;flex-direction:column;gap:1rem}
+.hero{background:#d7ede8;color:#0d4d4e;border-radius:.84rem;padding:1.03rem 1.18rem}
+.hero.no{background:#f5e5d2;color:#853b13}
+.hero h3{line-height:1.4;font-size:1.55rem;letter-spacing:-.025em}
+.hero p{font-size:.94rem}
+.hero b{display:block;font-size:.8rem;font-weight:650;margin-bottom:.3rem}
+#scale{font-weight:700;font-size:1.5rem;letter-spacing:-.03em;color:var(--ink);overflow-wrap:anywhere}
+#interval{overflow-wrap:anywhere}
+.rules{margin:0;display:grid;gap:.6rem;padding:0;list-style:none}
+.rules li{padding-bottom:.58rem;border-bottom:1px solid var(--line)}
+.rules b{font-weight:620;display:block;font-size:.94rem}
+.rules li.yes b{color:var(--teal)}
+.rules span{font-size:.91rem;color:var(--dim);display:block;overflow-wrap:anywhere}
+#binary{font-size:.93rem}
+#problem{color:#8c3615;background:#f5e5d2;font-weight:600;border-radius:.86rem;padding:1rem}
+#certificate,#curve{overflow-wrap:anywhere}
+#certificate p:not(.hint){font-size:.98rem}
+#numbers{background:#e4edf3;border-radius:.65rem;padding:.85rem 1rem;margin-bottom:.8rem}
+#numbers p{margin:0 0 .35rem}
+#numbers p:last-child{margin:0}
+#certificate .chips{margin:.72rem 0 1rem}
+#certificate a{font-size:.9rem}
+aside{padding:1.1rem 0 0;color:var(--dim);font-size:.94rem;max-width:61rem}
+footer{padding-block:0 2.6rem;color:var(--dim);font-size:.9rem}
+footer p{padding-top:1.1rem;border-top:1px solid #c0d0dc}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-width:51rem){.pair{grid-template-columns:1fr}.intro{padding-block:1.2rem}.top{gap:.65rem}.section{padding-block:1.3rem}.box{padding:1rem}.grid button{max-height:3.1rem;aspect-ratio:1.28}.group{gap:.6rem}.grid tr>th:first-child{width:1.9rem}nav{font-size:.87rem}.grid{margin-inline:auto}.bitpair{grid-template-columns:1fr 1.4fr}}
+@media(max-width:25rem){.grid{min-width:16rem;border-spacing:.13rem}.grid button{min-height:1.6rem}.grid th{font-size:.75rem}.bitpair{gap:.2rem .1rem}.bgrid{gap:.35rem}.group{grid-template-columns:auto minmax(2.5rem,1fr) 5.1rem}.group,label,.chips button{font-size:.85rem}#terms{font-size:.84rem}.chips button{padding-inline:.6rem}.box{padding:.85rem}.intro p,.top p{font-size:.95rem}header{gap:.45rem}.grid tr>th:first-child{width:1.65rem}}
+#concrete{padding-bottom:0}
+#concrete[open]{padding-bottom:1rem}
+#capGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:.9rem 0}
+#capGrid input{max-width:8rem}
+#fixedChips button{min-height:2.25rem}
+#finiteResult{margin:.85rem 0 0}
+#exact{padding:.86rem .2rem 0}
+#exact p{margin:0}
+#exact .hrow{margin-bottom:.7rem}
+#examplesTable{display:grid;gap:.46rem;margin-bottom:.75rem}
+.vectorcard{border-radius:.5rem;background:#e6eef3;display:grid;grid-template-columns:5.2rem 1fr auto;align-items:center;gap:.6rem;padding:.58rem .82rem;font-size:.92rem}
+.vectorcard b{font-weight:600}
+.vectorcard span:nth-child(2){font-family:Cambria,Georgia,serif;font-size:1rem;overflow-wrap:anywhere}
+.vectorcard strong{font-weight:650}
+.vectorcard.nonzero{background:#cde9df;color:#084e47}
+.vectorcard.minus{background:#f5e2cb;color:#733514}
+@media(max-width:41rem){.vectorcard{grid-template-columns:1fr auto;gap:.25rem .5rem}.vectorcard span:nth-child(2){grid-column:1/-1;grid-row:2;font-size:.94rem}#capGrid{gap:.42rem}#capGrid input{padding-inline:.35rem}#exact .hrow{gap:.56rem}#concrete{padding-inline:.76rem}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><a href="https://github.com/AstraCrossing">ASTRA</a><span>数学札记 02</span></div>
+ <nav aria-label="页面导航"><a href="#try">试算 64 行</a><a href="#threshold">计算门槛</a><a href="六栏复制表的精确分解门槛.pdf">阅读手稿 ↗</a></nav>
+</header>
+<main>
+ <div class="intro">
+   <h1>六栏复制表，多少项才够？</h1>
+   <p>把六栏配成三对。每对的两个数都相同，这一行就得 1 分，否则得 0 分。现在每对各挑一栏放在左边，其余留在右边。左右两边分别打分，相乘算一项，把所有项加起来，要在每一行都得到正确分数。</p>
+ </div>
+ <section class="section" id="try" aria-labelledby="example-title">
+  <div class="top">
+   <div><span class="tag">01　小表格</span><h2 id="example-title">四项就能算对全部 64 行</h2>
+   <p>每栏只填 0 或 1。点选格子，看看哪两项正好抵消。用方向键也可以在表格里移动。</p></div>
+   <div class="chips"><button type="button" id="pickCancel">找一行抵消</button><button type="button" id="pickHit">找一行得分</button></div>
+  </div>
+  <div class="pair">
+   <div class="box">
+    <h3>先选一条记录</h3><p class="hint">左侧读前三栏 <i>x y z</i>，上方读后三栏 <i>u v w</i>。</p>
+    <div class="scroll"><table id="grid" class="grid"><caption class="sr">全部 64 种记录，每个格子是可选择的一行</caption></table></div>
+    <div class="legend"><span><i class="dot"></i>得分 1，共 8 行</span><span><i class="dot other"></i>抵消后为 0，共 4 行</span><span><i class="dot base"></i>四项全为 0，共 52 行</span></div>
+   </div>
+   <div class="box">
+    <h3>四种分组各用一次</h3><p class="hint">同一格里的两栏配成一对。点数字可以切换 0 和 1。</p>
+    <div id="bits" class="bgrid"></div>
+    <table id="terms"><caption class="sr">四个乘积项的左右分组和得分</caption><thead><tr><th scope="col">分组</th><th scope="col">左边</th><th scope="col">右边</th><th scope="col">相乘</th><th scope="col">得分</th></tr></thead><tbody></tbody></table>
+    <div class="formula" id="score" aria-live="polite" aria-atomic="true"></div>
+   </div>
+  </div>
+  <details><summary>四项分别怎样计算？</summary>
+   <p>用 <span class="math">[条件]</span> 表示条件成立时取 1，否则取 0。例如 <span class="math">[x = v]</span> 只比较两个字母。</p>
+   <p class="math">①　[y = u] [z = 1] × [x = v] [w = 1]<br>②　[x = v] [z = 0] × [y = u] [w = 0]<br>③　(y − x) [w = 1] × (v − u) [z = 1]<br>④　(y − x) [z = 0] × (v − u) [w = 0]</p>
+   <p>先忽略第三对。对只能取 0 或 1 的字母，总有 <span class="math">[x = u] [y = v] = (y − x)(v − u) + [x = v] [y = u]</span>。再按第三对同为 0 或同为 1 拆开，就得到这四项。每项的左右两边都恰好各读三栏。</p>
+   <p>如果固定同一种分组，这张表排成矩阵后，八个 1 分居八行八列，矩阵秩为 8。因此仅用一种分组至少需要 8 项。</p>
+  </details>
+  <details id="concrete"><summary>如果四组的项数由我来分，哪几种分法够用？</summary>
+   <p>还是上面的 64 行。这次输入每一组实际可以使用的整数项数。试试先给两组 4 项和 1 项，再换成各给 2 项。总项数少了一项，结果会怎样？</p>
+   <div id="fixedChips" class="chips" role="group" aria-label="选择整数分配样例"></div>
+   <div id="capGrid">
+    <label><small>第一组</small><input type="number" min="0" max="8" value="4" step="1" inputmode="numeric" required></label>
+    <label><small>第二组</small><input type="number" min="0" max="8" value="1" step="1" inputmode="numeric" required></label>
+    <label><small>第三组</small><input type="number" min="0" max="8" value="0" step="1" inputmode="numeric" required></label>
+    <label><small>第四组</small><input type="number" min="0" max="8" value="0" step="1" inputmode="numeric" required></label>
+   </div>
+   <div class="hero" id="finiteResult" role="status"><h3 id="canConstruct"></h3><p id="constructReason"></p></div>
+   <div id="exact" hidden>
+    <div class="hrow"><h3 id="exactRow"></h3>
+      <div class="chips"><button type="button" id="prevRow">上一行</button><button type="button" id="nextRow">下一行</button></div>
+    </div>
+    <div id="examplesTable"></div>
+    <p class="hint">每对括号只读三个数字，条件成立取 1，否则取 0。每条写法都可以用上面的格子换行试算。手稿第 20、21 页证明为什么没有更省的分配。</p>
+   </div>
+  </details>
+ </section>
+
+
+ <section class="section" id="threshold" aria-labelledby="calc-title">
+  <div class="top"><div><span class="tag">02　大尺寸极限</span><h2 id="calc-title">分给四组的项数够用吗？</h2>
+   <p>令 <i>d</i> 越来越大。每对的字母数按 <i>d</i><sup> a</sup> 增长，某组的项数上限按 <i>d</i><sup> b</sup> 增长。这里计算增长指数，允许指数里有趋于零的偏差。输入的是 <b>b 的平方</b>，例如填 4 代表这一组可用约 <i>d</i>² 项。</p></div></div>
+  <div class="chips" id="examples" role="group" aria-label="载入样例">
+   <button type="button" data-preset="0">3、4、5 临界例子</button>
+   <button type="button" data-preset="1">第三组少一点</button>
+   <button type="button" data-preset="2">四组一样多</button>
+   <button type="button" data-preset="3">只用两组</button>
+   <button type="button" data-preset="4">三对尺寸不同</button>
+   <button type="button" data-preset="5">全部停用</button>
+  </div>
+  <div class="pair">
+   <div class="box" id="controls">
+    <fieldset><legend>每对有多少种字母？</legend>
+     <div class="row3">
+      <label><small>第一对 a₁</small><input type="number" id="a0" step=".01" min=".01" max="10" required inputmode="decimal" value="1"></label>
+      <label><small>第二对 a₂</small><input type="number" id="a1" step=".01" min=".01" max="10" required inputmode="decimal" value="1"></label>
+      <label><small>第三对 a₃</small><input type="number" id="a2" step=".01" min=".01" max="10" required inputmode="decimal" value="1"></label>
+     </div></fieldset>
+    <fieldset><legend>项数指数的平方 b²</legend>
+     <div id="budgets"></div>
+     <p class="hint">改动输入框或拖动滑块。填 0 可以停用该组。</p>
+    </fieldset>
+    <div class="multiplier">
+     <div class="hrow"><h3>四个指数一起调整</h3><output id="percent" for="mult">100.0%</output></div>
+     <input type="range" id="mult" step="1" min="0" max="2000" value="1000" aria-label="统一倍数，每一格调整百分之零点一">
+     <div class="hrow"><span class="hint">此处同时乘在四个 b 上。</span><button type="button" id="reset">回到 100%</button></div>
+    </div>
+   </div>
+   <div class="box result">
+    <div id="problem" role="alert" hidden>尺寸指数可填 0.01 至 10，项数指数的平方可填 0 至 900。请最多保留两位小数。</div>
+    <div id="answer" class="result">
+     <div class="hero" id="decision" role="status" aria-atomic="true"><b id="route"></b><h3 id="outcome"></h3><p id="why"></p></div>
+     <div><h3>原来四个 b 的临界倍数</h3><div id="scale"></div><p id="interval" class="hint"></p></div>
+     <ul id="rules" class="rules"></ul>
+     <p id="binary"></p>
+    </div>
+   </div>
+  </div>
+  <details id="curve"><summary>临界倍数的精确答案是什么？</summary><div id="rootProof"></div></details>
+  <details id="certificate"><summary>查看这组数的证明，或下载给核验程序</summary>
+    <p id="explain"></p><div id="numbers"></div><p id="how" class="hint"></p>
+    <div class="chips"><button type="button" class="main" id="save">下载证书</button><a href="核验/check_certificate.py" download>下载独立核验程序</a></div>
+  </details>
+  <aside>临界例子里，把统一倍数从 100% 调到 99.9%，结果就会改变。判定和证书使用精确的分数计算。若显示临界区间，左端点不够，右端点够用。手稿第 3 页给出判据，第 18、19 页解释证书。这里的结果不直接给出某个固定尺寸所需的最少整数项数。</aside>
+ </section>
+</main>
+<footer><p><a href="六栏复制表的精确分解门槛.pdf">六栏复制表的精确分解门槛</a>　·　<a href="https://github.com/AstraCrossing">Astra</a>　·　2026 年 12 月 14 日　·　使用 OpenAI Codex 完成的研究手稿，尚未经过独立同行评审。</p></footer>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const set = (id,value) => {el(id).textContent = value};
+const cut = [[-1,1,1],[1,-1,1],[1,1,-1],[1,1,1]];
+const names = ['第一组','第二组','第三组','第四组'];
+const digit = i => i.toString(2).padStart(3,'0');
+const unminus = x => String(x).replace('-','−');
+const record = index => {
+  const a = Math.floor(index/8), b = index%8;
+  const bits = (digit(a)+digit(b)).split('').map(Number);
+  const [x,y,z,u,v,w] = bits;
+  const match = Number(x===v), back = Number(y===u);
+  const terms = [[back*z,match*w],[match*(1-z),back*(1-w)],[(y-x)*w,(v-u)*z],[(y-x)*(1-z),(v-u)*(1-w)]];
+  const values = terms.map(([left,right])=>left*right);
+  const score = values.reduce((u,v)=>u+v);
+  if(score!==Number(a===b)) throw new Error('乘积项与目标分数不一致');
+  const type = score===1 ? 'hit' : values.includes(-1) ? 'cancel' : 'zero';
+  return {bits,terms,values,score,type,a,b};
+};
+const records = Array.from({length:64},(_,i)=>record(i));
+const fields = ['x','y','z','u','v','w'];
+const cells = [], rows = [], columns = [], toggles = [];
+let selected = 20;
+function displayRow(index,focus=false){
+  const entry=records[index];
+  cells[selected].setAttribute('aria-pressed','false');
+  cells[selected].tabIndex=-1;
+  selected=index;
+  const current=cells[selected];
+  current.setAttribute('aria-pressed','true');
+  current.tabIndex=0;
+  if(focus) current.focus({preventScroll:false});
+  rows.forEach((row,i)=>row.classList.toggle('sel',i===entry.a));
+  columns.forEach((col,i)=>col.classList.toggle('sel',i===entry.b));
+  toggles.forEach((btn,i)=>{
+    btn.textContent=entry.bits[i];
+    btn.setAttribute('aria-pressed',String(entry.bits[i]===1));
+    btn.setAttribute('aria-label',fields[i]+' 取值 '+entry.bits[i]+'，点击切换');
+  });
+  for(let i=0;i<3;i++){
+    const diff=entry.bits[i]!==entry.bits[i+3];
+    toggles[i].parentElement.classList.toggle('diff',diff);
+    toggles[i].parentElement.querySelector('small').textContent=diff?'不同':'相同';
+  }
+  const body=el('terms').tBodies[0];
+  body.replaceChildren();
+  entry.terms.forEach(([l,r],i)=>{
+    const row=body.insertRow(), head=document.createElement('th');
+    head.scope='row';head.textContent=i+1;row.append(head);
+    const left=cut[i].map((s,j)=>fields[s===1?j:j+3]).join(' ');
+    const right=cut[i].map((s,j)=>fields[s===1?j+3:j]).join(' ');
+    for(const item of [left,right,unminus(l)+' × '+unminus(r),unminus(l*r)])row.insertCell().textContent=item;
+    row.className=l*r<0?'negative':l*r>0?'positive':'';
+  });
+  const title=document.createElement('strong'),desc=document.createElement('p');
+  title.textContent=entry.values.map((v,i)=>i===0?unminus(v):v<0?'− 1':'+ '+v).join(' ')+' = '+entry.score;
+  desc.textContent=entry.type==='hit'?'三对都相同，正好有一项得 1 分。':entry.type==='cancel'?'一项得 1 分，另一项得 −1 分。它们相加正好是 0。':'有一对或多对不同，四项都得到 0 分。';
+  el('score').className='formula '+entry.type;el('score').replaceChildren(title,desc);
+  if(el('concrete').open)refreshFinite();
+}
+function initGrid(){
+  const top=el('grid').createTHead().insertRow();
+  const body=el('grid').createTBody();
+  function heading(row,text,scope){
+    const node=document.createElement('th');node.textContent=text;node.scope=scope;row.append(node);return node;
+  }
+  heading(top,'','col');
+  for(let i=0;i<8;i++)columns.push(heading(top,digit(i),'col'));
+  for(let i=0;i<8;i++){
+    const line=body.insertRow();
+    rows.push(heading(line,digit(i),'row'));
+    for(let j=0;j<8;j++){
+      const id=i*8+j,item=records[id],btn=document.createElement('button');
+      btn.type='button';btn.tabIndex=-1;
+      btn.className=item.type;
+      btn.textContent=item.type==='cancel'?'±':item.score;
+      btn.setAttribute('aria-pressed','false');
+      const desc=digit(i)+'，'+digit(j)+'，'+(item.type==='cancel'?'抵消后得 0 分':'得 '+item.score+' 分');
+      btn.setAttribute('aria-label',desc);btn.title=desc;
+      btn.onclick=()=>displayRow(id);
+      btn.onkeydown=e=>{
+        const move={ArrowLeft:i*8+Math.max(j-1,0),ArrowRight:i*8+Math.min(j+1,7),ArrowUp:Math.max(i-1,0)*8+j,ArrowDown:Math.min(i+1,7)*8+j,Home:i*8,End:i*8+7};
+        if(Object.hasOwn(move,e.key)){e.preventDefault();displayRow(move[e.key],true)}
+      };
+      line.insertCell().append(btn);cells.push(btn);
+    }
+  }
+  for(let i=0;i<3;i++){
+    const piece=document.createElement('div');piece.className='bitpair';
+    for(const j of [i,i+3]){
+      const label=document.createElement('span'),btn=document.createElement('button');
+      label.textContent=fields[j];btn.type='button';btn.onclick=()=>displayRow(selected^(1<<(5-j)));
+      toggles[j]=btn;piece.append(label,btn);
+    }
+    piece.append(document.createElement('small'));el('bits').append(piece);
+  }
+  function pick(type){
+    for(let n=1;n<=64;n++){
+      const k=(selected+n)%64;
+      if(records[k].type===type){displayRow(k);return}
+    }
+  }
+  el('pickCancel').onclick=()=>pick('cancel');
+  el('pickHit').onclick=()=>pick('hit');
+  displayRow(selected);
+}
+
+
+// 所有判定均直接用整数。a 的单位是 D 的倒数，B 的单位是 D 平方的倒数。
+const pairs=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+const triples=[[0,1,2],[0,1,3],[0,2,3],[1,2,3]];
+const axes=pairs.map(([i,j])=>{
+  const s=[0,1,2].filter(k=>cut[i][k]===cut[j][k]);
+  return s.length===2?s:[0,1,2].filter(k=>!s.includes(k));
+});
+const sum=arr=>arr.reduce((a,b)=>a+b,0n);
+const square=x=>x*x;
+const min=arr=>arr.reduce((a,b)=>a<b?a:b);
+const max=arr=>arr.reduce((a,b)=>a>b?a:b);
+const abs=n=>n<0n?-n:n;
+function gcd(a,b){
+  a=abs(a);b=abs(b);
+  while(b){[a,b]=[b,a%b]}
+  return a;
+}
+function rat(v,d=1n){
+  const t=gcd(v,d);return d===t?String(v/t):String(v/t)+'/'+String(d/t);
+}
+function test(a,B){
+  const V=sum(a.map(square)),L=sum(a),single=B.findIndex(x=>x>=L*L);
+  const ratio=pairs.map(([s,t],k)=>{
+    const [i,j]=axes[k];return {n:2n*V-B[s]-B[t],d:4n*a[i]*a[j]};
+  });
+  const pair=ratio.findIndex(q=>q.n<=-q.d);
+  const four=sum(B)>=4n*V;
+  let triangle=-1,det=null,okAngle=false;
+  if(single<0&&pair<0){
+    for(let k=0;k<4;k++){
+      const tr=triples[k];
+      const r=ratio.filter((_,p)=>pairs[p].every(i=>tr.includes(i)));
+      r.sort((x,y)=>x.n*y.d<y.n*x.d?-1:x.n*y.d>y.n*x.d?1:0);
+      const [x,y,z]=r;
+      if(y.n*z.d+z.n*y.d>=0n)continue;
+      okAngle=true;
+      const den=x.d*y.d*z.d;
+      const [X,Y,Z]=r.map(c=>c.n*(den/c.d));
+      const num=den*(square(den)-square(X)-square(Y)-square(Z))+2n*X*Y*Z;
+      if(!det||num*det.d<det.n*den**3n)det={n:num,d:den**3n,tr};
+      if(num<=0n){triangle=k;break}
+    }
+  }
+  const kind=single>=0?'single':pair>=0?'pair':triangle>=0?'triangle':four?'four':'excluded';
+  const which={single:[single],pair:pairs[pair],triangle:triples[triangle],four:[0,1,2,3],excluded:[]}[kind];
+  const pairMin=ratio.reduce((m,q,i)=>q.n*ratio[m].d<ratio[m].n*q.d?i:m,0);
+  return {V,L,ratio,single,pair,four,triangle,det,okAngle,kind,which,pairMin};
+}
+function binary(a,B){
+  const [x,y,z]=B.slice().sort((a,b)=>a>b?-1:a<b?1:0);
+  const U=square(a[0]),S=x+y+z;
+  if(x>=9n*U||x+y>=10n*U||sum(B)>=12n*U)return true;
+  return [x,y,z].some(v=>v>=U&&S+v>=8n*U&&square(S+v-8n*U)>=16n*U*v);
+}
+function scaled(raw,tick,base){
+  const a=raw.a.map(x=>x*base);
+  const B=raw.B.map(x=>x*100n*square(tick));
+  const D=100n*base;
+  return {a,B,D,ans:test(a,B)};
+}
+function limit(raw){
+  if(max(raw.B)===0n)return null;
+  const base=1000000n;
+  const yes=k=>scaled(raw,k,base).ans.kind!=='excluded';
+  let lo=0n,hi=base;
+  while(!yes(hi))hi*=2n;
+  while(hi-lo>1n){
+    const mid=(lo+hi)/2n;
+    if(yes(mid))hi=mid;else lo=mid;
+  }
+  const fmt=x=>String(x/base)+'.'+String(x%base).padStart(6,'0');
+  return {lo:fmt(lo),hi:fmt(hi),tick:hi};
+}
+// 第 22 页。以统一倍数的平方 Z 为未知量，至多有一个三元组需要解三次式。
+function exactCurve(raw){
+  const a=raw.a,B=raw.B.map(v=>100n*v),V=sum(a.map(square));
+  if(!sum(B))return null;
+  let num=square(sum(a)),den=max(B);
+  const include=(n,d)=>{if(d&&n*den<num*d){num=n;den=d}};
+  include(4n*V,sum(B));
+  pairs.forEach(([s,t],k)=>{
+    const [i,j]=axes[k];
+    include(2n*V+4n*a[i]*a[j],B[s]+B[t]);
+  });
+  const upper=rat(num,den),K=4n*a[0]*a[1]*a[2];
+  const lines=pairs.map(([s,t],j)=>{
+    const tail=a[[0,1,2].find(x=>!axes[j].includes(x))];
+    return [2n*V*tail,(B[s]+B[t])*tail];
+  });
+  for(const tr of triples){
+    const chosen=lines.filter((_,j)=>pairs[j].every(i=>tr.includes(i)));
+    const [e,f,g]=chosen.map(([x,u])=>x*den-u*num).sort((r,s)=>r<s?-1:r>s?1:0);
+    const scale=K*den;
+    if(f+g>=0n||scale*(scale*scale-e*e-f*f-g*g)+2n*e*f*g>=0n)continue;
+    const [[x,u],[y,v],[z,w]]=chosen;
+    const p=[2n*u*v*w,K*(u*u+v*v+w*w)-2n*(x*v*w+y*u*w+z*u*v),
+             2n*(u*y*z+v*x*z+w*x*y-K*(x*u+y*v+z*w)),
+             K*(x*x+y*y+z*z-K*K)-2n*x*y*z];
+    const divisor=p.reduce(gcd);
+    return {upper,num,den,which:tr,poly:p.map(c=>c/divisor)};
+  }
+  return {upper,num,den,which:[],poly:[]};
+}
+function renderCurve(raw,bounds){
+  const curve=exactCurve(raw),body=el('rootProof');
+  body.replaceChildren();
+  function line(value,math=false){
+    const p=document.createElement('p');p.textContent=value;
+    if(math)p.classList.add('math');
+    body.append(p);
+  }
+  if(!curve){line('四组的初始指数全是 0，任何有限倍数都不能达到门槛。');return}
+  const n=bounds.tick**2n,d=1000000n**2n;
+  const {poly,upper,num,den,which}=curve;
+  let exact=false;
+  if(!poly.length){
+    exact=n*den===d*num;
+    line('把统一倍数的平方记为 Z。单组、两组和四组条件中，最先达到的门槛是 Z = '+upper+'。没有三组能更早达到，所以临界倍数就是 √('+upper+')。');
+  }else{
+    const [p,q,r,s]=poly;
+    exact=n*den<d*num && p*n**3n+q*n*n*d+r*n*d*d+s*d**3n===0n;
+    line('记统一倍数的平方为 Z。第 '+showGroup(which)+' 组的行列式先达到 0。在区间 (0, '+upper+') 内，取下列方程最大的实根。');
+    const value=poly.map((c,i)=>c===0n?'':(i===0?'':c>0n?' + ':' − ')+(i<3&&abs(c)===1n?'':String(abs(c)))+['Z³','Z²','Z',''][i]).join('');
+    line(value+' = 0',true);
+    line('对这个根取正平方根，就是原来的四个指数所需的临界倍数。手稿第 22 页给出理由。');
+  }
+  if(exact){
+    const text=rat(bounds.tick,1000000n);
+    set('scale',text+' 倍');
+    set('interval','这里可以写出精确值。');
+    line('精确值为 '+text+' 倍。');
+  }
+}
+function positive({a,B,D,ans}){
+  const {kind,which,V}=ans;
+  let lam=[0,1,2,3].map(i=>BigInt(which.includes(i)));
+  let diag=a.map(x=>square(x)*BigInt(which.length));
+  let factor=1n;
+  if(kind==='single')diag=a.map(x=>sum(a)*x);
+  if(kind==='pair'){
+    const [i,j]=axes[ans.pair];diag[i]+=2n*a[i]*a[j];diag[j]+=2n*a[i]*a[j];
+  }
+  if(kind==='triangle'){
+    const missing=[0,1,2,3].find(i=>!which.includes(i)),order=[];
+    for(const s of which){
+      const signs=cut[s].map((x,k)=>x*cut[missing][k]);
+      order[signs.indexOf(signs.reduce((x,y)=>x+y)<0?1:-1)]=s;
+    }
+    const K=4n*a[0]*a[1]*a[2];
+    const [x,y,z]=[[0,1,2],[0,2,1],[1,2,0]].map(([i,j,k])=>(2n*V-B[order[i]]-B[order[j]])*a[k]);
+    const w=[x*z-y*K,x*y-z*K,K*K-x*x].map(t=>t*a[0]*a[1]*a[2]);
+    const v=w.map((u,i)=>u/a[i]);
+    order.forEach((s,i)=>{lam[s]=v[i]*(sum(v)-v[i])});
+    factor=lam.reduce(gcd);
+    diag=a.map((u,k)=>u*u*sum(lam)+2n*square(w[k]));
+    lam=lam.map(value=>value/factor);
+  }
+  return {lambda:lam.map(String),diagonal:diag.map(v=>rat(v,D*D*factor)),
+          upper:rat(sum(diag),D*D*factor),rhs:rat(sum(lam.map((l,i)=>l*B[i])),D*D)};
+}
+function negative({a,B,D,ans}){
+  const V=ans.V,R=4n*V-sum(B);
+  const strict=(values,unit)=>test(a.map(v=>v*unit),values.map(v=>v*unit)).kind==='excluded';
+  let r=8n;
+  while(!strict(B.map(v=>v*r+R),r))r*=2n;
+  let H=r;
+  while(H*R*square(min(a))<16n*V*r)H*=2n;
+  const l=B.map(v=>v*H+R*(H/r));
+  for(let i=0;i<3;i++){
+    let hi=4n*V*H;
+    while(hi-l[i]>1n){
+      const mid=(hi+l[i])/2n;
+      const t=l.slice();t[i]=mid;
+      if(strict(t,H))l[i]=mid;else hi=mid;
+    }
+  }
+  const g=[[0,1],[0,2],[1,2]].map(([i,j])=>[(8n*V*r-R)*(2n*V*H-l[i]-l[j]),32n*a[i]*a[j]*H*V*r]);
+  for(let unit=1n;;unit*=2n){
+    const [x,y,z]=g.map(([n,d])=>(n<0n?-1n:1n)*((abs(n)*unit+d/2n)/d));
+    if(max([abs(x),abs(y),abs(z)])>=unit)continue;
+    if(unit**3n+2n*x*y*z<=unit*(x*x+y*y+z*z))continue;
+    const q=cut.map(([i,j,k])=>V*unit+2n*(BigInt(i*j)*a[0]*a[1]*x+BigInt(i*k)*a[0]*a[2]*y+BigInt(j*k)*a[1]*a[2]*z));
+    const gap=min(q.map((v,i)=>v-B[i]*unit));
+    if(gap>0n)return {g12_g13_g23:[x,y,z].map(v=>rat(v,unit)),q:q.map(v=>rat(v,unit*D*D)),gap:rat(gap,unit*D*D)};
+  }
+}
+function makeCertificate(current){
+  const {a,B,D,ans}=current;
+  const data={a:a.map(v=>rat(v,D)),b2:B.map(v=>rat(v,D*D))};
+  if(ans.kind==='excluded'){
+    const {g12_g13_g23,q,gap}=negative(current);
+    return {data:{...data,g12_g13_g23},lines:['三个内积　'+g12_g13_g23.join('，'),'四个平方长度　'+q.join('，'),'最小平方余量　'+gap]};
+  }
+  const {lambda,diagonal,upper,rhs}=positive(current);
+  return {data:{...data,lambda,diagonal},lines:['四个权重　'+lambda.join('，'),'三个对角数　'+diagonal.join('，'),'长度平方的加权和至多为 '+upper+'，上限平方的加权和为 '+rhs+'。']};
+}
+
+
+const presets=[
+  [[1,1,1],[5.8,3.4,2.6,.1]],
+  [[1,1,1],[5.8,3.4,2.4,.1]],
+  [[1,1,1],[3,3,3,3]],
+  [[1,1,1],[5,5,0,0]],
+  [[1,2,3],[21,19,14,2]],
+  [[1,1,1],[0,0,0,0]]
+];
+let current=null,proof=null;
+const displayed=n=>Number(n.toFixed(6)).toString();
+const showGroup=ids=>ids.map(i=>i+1).join('、');
+function displayProof(){
+  if(!current||!el('certificate').open)return;
+  proof=makeCertificate(current);
+  const ok=current.ans.kind!=='excluded';
+  set('explain',ok?'以下权重能证明四个平方长度不可能同时超过上限。把三个对角数填入手稿第 18 页的矩阵，就能检查这条不等式。':'以下三个内积能同时实现。它们给出的四个平方长度都大于输入上限，所以无法精确还原。手稿第 19 页给出核验方法。');
+  const lines=proof.lines.map(text=>{const p=document.createElement('p');p.textContent=text;return p});
+  el('numbers').replaceChildren(...lines);
+  set('how','下载的数据包含调整后的上限。把它与核验程序放在一起，运行 python check_certificate.py certificate.json 即可检查。');
+}
+function showRules(){
+  const {B,D,ans}=current,U=D*D;
+  const {V,L,single,pair,four,triangle,pairMin,ratio,det}=ans;
+  const val=v=>rat(v,U);
+  const table=el('rules');table.replaceChildren();
+  const entry=(label,ok,text)=>{
+    const node=document.createElement('li'),cap=document.createElement('b'),body=document.createElement('span');
+    node.className=ok?'yes':'';
+    cap.textContent=label+' · '+(ok===null?'可以跳过':ok?'通过':'未通过');
+    body.textContent=text;node.append(cap,body);table.append(node);
+  };
+  entry('一组',single>=0,'最大平方上限为 '+val(max(B))+'，需要达到 '+val(L*L)+'。');
+  const pp=pairs[pairMin], [i,j]=axes[pairMin], lim=2n*V+4n*current.a[i]*current.a[j];
+  entry('两组',pair>=0,'第 '+showGroup(pp)+' 组的平方上限之和为 '+val(B[pp[0]]+B[pp[1]])+'，这一对需要达到 '+val(lim)+'。');
+  entry('四组',four,'平方上限合计 '+val(sum(B))+'，需要达到 '+val(4n*V)+'。');
+  if(single>=0||pair>=0)entry('三组',null,'前面的条件已经给出结论。');
+  else if(!det)entry('三组',false,'四种选法都不满足两个较大参数之和小于 0 的要求。');
+  else {
+    const small=Number(det.n)/Number(det.d);
+    const sign=det.n===0n?'恰好为 0':(det.n<0n?'小于 0':'大于 0')+'，约为 '+(Math.abs(small)<.000001?small.toExponential(3):displayed(small));
+    entry('三组',triangle>=0,'第 '+showGroup(det.tr)+' 组的两个较大参数之和小于 0，行列式'+sign+'。需要它不大于 0。');
+  }
+}
+function refresh(){
+  const ids=['a0','a1','a2','b0','b1','b2','b3'];
+  const good=ids.every(id=>el(id).validity.valid&&Number.isFinite(el(id).valueAsNumber));
+  el('problem').hidden=good;el('answer').hidden=!good;el('certificate').hidden=!good;el('curve').hidden=!good;
+  set('percent',(Number(el('mult').value)/10).toFixed(1)+'%');
+  el('mult').setAttribute('aria-valuetext',el('percent').textContent);
+  current=null;proof=null;
+  for(const btn of document.querySelectorAll('[data-preset]'))btn.setAttribute('aria-pressed','false');
+  if(!good)return;
+  const values=ids.map(id=>el(id).valueAsNumber);
+  const data=values.map(x=>BigInt(Math.round(x*100)));
+  const raw={a:data.slice(0,3),B:data.slice(3)};
+  const mult=BigInt(el('mult').value);
+  document.querySelectorAll('[data-preset]').forEach((btn,i)=>{
+    const list=presets[i].flat();
+    btn.setAttribute('aria-pressed',String(mult===1000n&&list.every((v,j)=>v===values[j])));
+  });
+  const cap=Math.max(10,Math.ceil((values[0]+values[1]+values[2])**2),Math.ceil(Math.max(...values.slice(3))));
+  for(let i=0;i<4;i++){
+    el('r'+i).max=cap;el('r'+i).value=values[3+i];
+  }
+  current=scaled(raw,mult,1000n);
+  const {a,B,ans}=current, ok=ans.kind!=='excluded';
+  const descriptions={single:'一组就能完成',pair:'两组判据通过',triangle:'三组判据通过',four:'四组总和达标',excluded:'四项检验均未通过'};
+  set('route',descriptions[ans.kind]);
+  set('outcome',ok?'可以精确还原':'上限不够');
+  el('decision').classList.toggle('no',!ok);
+  set('why',ok?'第 '+showGroup(ans.which)+' 组的上限已经足够。':'即便允许近似，满足这些上限的最佳相似度也会随尺寸增大趋于 0。');
+  const bounds=limit(raw);
+  set('scale',bounds?'约 '+bounds.hi+' 倍':'没有有限倍数');
+  set('interval',bounds?'临界值在 ('+bounds.lo+', '+bounds.hi+'] 内。':'原始上限都为 0，乘任何有限倍数依然为 0。');
+  renderCurve(raw,bounds);showRules();
+  const same=a[0]===a[1]&&a[1]===a[2];
+  el('binary').hidden=!same;
+  set('binary',same?(binary(a,B)?'两次合并法也能达到这些上限。':ok?'两次合并法达不到这组上限。三组放在一起处理就可以。':'两次合并法也达不到这些上限。'):'');
+  displayProof();
+}
+function loadPreset(i){
+  const [a,B]=presets[i];a.forEach((v,j)=>el('a'+j).value=v);B.forEach((v,j)=>el('b'+j).value=v);
+  el('mult').value=1000;refresh();
+}
+function initCalculator(){
+  for(let i=0;i<4;i++){
+    const group=document.createElement('div');group.className='group';
+    const label=document.createElement('label'),slider=document.createElement('input'),field=document.createElement('input');
+    label.htmlFor='b'+i;label.textContent=names[i];
+    slider.type='range';slider.min=0;slider.max=10;slider.step='.01';slider.id='r'+i;
+    slider.setAttribute('aria-label',names[i]+'的项数指数平方');
+    field.type='number';field.id='b'+i;field.min=0;field.max=900;field.step='.01';field.required=true;field.inputMode='decimal';
+    slider.oninput=()=>{field.value=slider.value};
+    group.append(label,slider,field);el('budgets').append(group);
+  }
+  el('controls').oninput=refresh;
+  el('reset').onclick=()=>{el('mult').value=1000;refresh()};
+  document.querySelectorAll('[data-preset]').forEach((btn,i)=>btn.onclick=()=>loadPreset(i));
+  el('certificate').ontoggle=displayProof;
+  el('save').onclick=()=>{
+    if(!current||!proof)return;
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(proof.data,null,2)+'\n'],{type:'application/json'}));
+    link.download='certificate.json';link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+  };
+  loadPreset(0);
+}
+// 35 份整数分解由 finite.py 生成。每个向量按 000 至 111 排列。
+const fixedForms=[{"counts":[0,0,2,2],"terms":[[3,[0,0,1,0,0,0,0,1],[0,0,1,0,0,0,0,1]],[3,[1,0,0,0,0,1,0,0],[1,0,0,0,0,1,0,0]],[4,[0,0,0,1,0,0,-1,0],[0,0,0,1,0,0,-1,0]],[4,[0,1,0,0,-1,0,0,0],[0,1,0,0,-1,0,0,0]]]},{"counts":[0,1,1,2],"terms":[[2,[0,0,0,0,1,0,0,1],[0,0,0,0,1,0,0,1]],[3,[1,0,0,1,0,0,0,0],[1,0,0,1,0,0,0,0]],[4,[0,0,0,0,0,1,-1,0],[0,0,0,0,0,1,-1,0]],[4,[0,1,-1,0,0,0,0,0],[0,1,-1,0,0,0,0,0]]]},{"counts":[0,1,2,1],"terms":[[2,[0,0,1,0,0,0,0,1],[0,0,1,0,0,0,0,1]],[3,[0,0,0,1,0,0,-1,0],[0,0,0,1,0,0,-1,0]],[3,[0,1,0,0,-1,0,0,0],[0,1,0,0,-1,0,0,0]],[4,[1,0,0,0,0,1,0,0],[1,0,0,0,0,1,0,0]]]},{"counts":[0,2,0,2],"terms":[[2,[0,1,0,0,0,0,0,1],[0,1,0,0,0,0,0,1]],[2,[1,0,0,0,0,0,1,0],[1,0,0,0,0,0,1,0]],[4,[0,0,0,1,0,-1,0,0],[0,0,0,1,0,-1,0,0]],[4,[0,0,1,0,-1,0,0,0],[0,0,1,0,-1,0,0,0]]]},{"counts":[0,2,1,1],"terms":[[2,[0,0,0,1,0,-1,0,0],[0,0,0,1,0,-1,0,0]],[2,[0,0,1,0,-1,0,0,0],[0,0,1,0,-1,0,0,0]],[3,[0,1,0,0,0,0,0,1],[0,1,0,0,0,0,0,1]],[4,[1,0,0,0,0,0,1,0],[1,0,0,0,0,0,1,0]]]},{"counts":[0,2,2,0],"terms":[[2,[0,1,0,0,0,0,0,1],[0,1,0,0,0,0,0,1]],[2,[1,0,0,0,0,0,1,0],[1,0,0,0,0,0,1,0]],[3,[0,0,-1,0,1,0,0,0],[0,0,-1,0,1,0,0,0]],[3,[0,0,0,-1,0,1,0,0],[0,0,0,-1,0,1,0,0]]]},{"counts":[1,0,1,2],"terms":[[1,[0,0,1,0,0,0,0,1],[0,0,1,0,0,0,0,1]],[3,[1,0,0,0,0,1,0,0],[1,0,0,0,0,1,0,0]],[4,[0,0,0,1,0,0,-1,0],[0,0,0,1,0,0,-1,0]],[4,[0,1,0,0,-1,0,0,0],[0,1,0,0,-1,0,0,0]]]},{"counts":[1,0,2,1],"terms":[[1,[0,0,0,0,1,0,0,1],[0,0,0,0,1,0,0,1]],[3,[0,0,0,0,0,1,-1,0],[0,0,0,0,0,1,-1,0]],[3,[0,1,-1,0,0,0,0,0],[0,1,-1,0,0,0,0,0]],[4,[1,0,0,1,0,0,0,0],[1,0,0,1,0,0,0,0]]]},{"counts":[1,1,0,2],"terms":[[1,[0,1,0,0,0,0,0,1],[0,1,0,0,0,0,0,1]],[2,[1,0,0,0,0,0,1,0],[1,0,0,0,0,0,1,0]],[4,[0,0,0,1,0,-1,0,0],[0,0,0,1,0,-1,0,0]],[4,[0,0,1,0,-1,0,0,0],[0,0,1,0,-1,0,0,0]]]},{"counts":[1,1,1,1],"terms":[[1,[0,1,0,0,0,0,0,1],[0,1,0,0,0,0,0,1]],[2,[1,0,0,0,0,0,1,0],[1,0,0,0,0,0,1,0]],[3,[0,0,0,1,0,-1,0,0],[0,0,0,1,0,-1,0,0]],[4,[0,0,1,0,-1,0,0,0],[0,0,1,0,-1,0,0,0]]]},{"counts":[1,1,2,0],"terms":[[1,[1,0,0,0,0,0,1,0],[1,0,0,0,0,0,1,0]],[2,[0,1,0,0,0,0,0,1],[0,1,0,0,0,0,0,1]],[3,[0,0,0,1,0,-1,0,0],[0,0,0,1,0,-1,0,0]],[3,[0,0,1,0,-1,0,0,0],[0,0,1,0,-1,0,0,0]]]},{"counts":[1,2,0,1],"terms":[[1,[1,0,0,1,0,0,0,0],[1,0,0,1,0,0,0,0]],[2,[0,0,0,0,0,1,-1,0],[0,0,0,0,0,1,-1,0]],[2,[0,1,-1,0,0,0,0,0],[0,1,-1,0,0,0,0,0]],[4,[0,0,0,0,1,0,0,1],[0,0,0,0,1,0,0,1]]]},{"counts":[1,2,1,0],"terms":[[1,[1,0,0,0,0,1,0,0],[1,0,0,0,0,1,0,0]],[2,[0,0,0,1,0,0,-1,0],[0,0,0,1,0,0,-1,0]],[2,[0,1,0,0,-1,0,0,0],[0,1,0,0,-1,0,0,0]],[3,[0,0,1,0,0,0,0,1],[0,0,1,0,0,0,0,1]]]},{"counts":[2,0,0,2],"terms":[[1,[0,1,0,0,0,0,0,1],[0,1,0,0,0,0,0,1]],[1,[1,0,0,0,0,0,1,0],[1,0,0,0,0,0,1,0]],[4,[0,0,-1,0,1,0,0,0],[0,0,-1,0,1,0,0,0]],[4,[0,0,0,-1,0,1,0,0],[0,0,0,-1,0,1,0,0]]]},{"counts":[2,0,1,1],"terms":[[1,[0,0,0,1,0,-1,0,0],[0,0,0,1,0,-1,0,0]],[1,[0,0,1,0,-1,0,0,0],[0,0,1,0,-1,0,0,0]],[3,[1,0,0,0,0,0,1,0],[1,0,0,0,0,0,1,0]],[4,[0,1,0,0,0,0,0,1],[0,1,0,0,0,0,0,1]]]},{"counts":[2,0,2,0],"terms":[[1,[0,1,0,0,0,0,0,1],[0,1,0,0,0,0,0,1]],[1,[1,0,0,0,0,0,1,0],[1,0,0,0,0,0,1,0]],[3,[0,0,0,1,0,-1,0,0],[0,0,0,1,0,-1,0,0]],[3,[0,0,1,0,-1,0,0,0],[0,0,1,0,-1,0,0,0]]]},{"counts":[2,1,0,1],"terms":[[1,[0,0,0,1,0,0,-1,0],[0,0,0,1,0,0,-1,0]],[1,[0,1,0,0,-1,0,0,0],[0,1,0,0,-1,0,0,0]],[2,[1,0,0,0,0,1,0,0],[1,0,0,0,0,1,0,0]],[4,[0,0,1,0,0,0,0,1],[0,0,1,0,0,0,0,1]]]},{"counts":[2,1,1,0],"terms":[[1,[0,0,0,0,0,1,-1,0],[0,0,0,0,0,1,-1,0]],[1,[0,1,-1,0,0,0,0,0],[0,1,-1,0,0,0,0,0]],[2,[1,0,0,1,0,0,0,0],[1,0,0,1,0,0,0,0]],[3,[0,0,0,0,1,0,0,1],[0,0,0,0,1,0,0,1]]]},{"counts":[2,2,0,0],"terms":[[1,[0,0,1,0,0,0,0,1],[0,0,1,0,0,0,0,1]],[1,[1,0,0,0,0,1,0,0],[1,0,0,0,0,1,0,0]],[2,[0,0,0,1,0,0,-1,0],[0,0,0,1,0,0,-1,0]],[2,[0,1,0,0,-1,0,0,0],[0,1,0,0,-1,0,0,0]]]},{"counts":[0,0,1,5],"terms":[[3,[1,0,0,0,0,1,0,0],[1,0,0,0,0,1,0,0]],[4,[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,1]],[4,[0,0,0,0,0,0,1,0],[0,0,0,0,0,0,1,0]],[4,[0,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,0]],[4,[0,0,1,0,0,0,0,0],[0,0,1,0,0,0,0,0]],[4,[0,1,0,0,-1,0,0,0],[0,1,0,0,-1,0,0,0]]]},{"counts":[0,0,5,1],"terms":[[3,[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,1]],[3,[0,0,0,0,0,0,1,0],[0,0,0,0,0,0,1,0]],[3,[0,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,0]],[3,[0,0,1,0,0,0,0,0],[0,0,1,0,0,0,0,0]],[3,[0,1,0,0,-1,0,0,0],[0,1,0,0,-1,0,0,0]],[4,[1,0,0,0,0,1,0,0],[1,0,0,0,0,1,0,0]]]},{"counts":[0,1,0,5],"terms":[[2,[1,0,0,0,0,0,1,0],[1,0,0,0,0,0,1,0]],[4,[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,1]],[4,[0,0,0,0,0,1,0,0],[0,0,0,0,0,1,0,0]],[4,[0,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,0]],[4,[0,0,1,0,-1,0,0,0],[0,0,1,0,-1,0,0,0]],[4,[0,1,0,0,0,0,0,0],[0,1,0,0,0,0,0,0]]]},{"counts":[0,1,5,0],"terms":[[2,[1,0,0,0,0,0,1,0],[1,0,0,0,0,0,1,0]],[3,[0,0,-1,0,1,0,0,0],[0,0,-1,0,1,0,0,0]],[3,[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,1]],[3,[0,0,0,0,0,1,0,0],[0,0,0,0,0,1,0,0]],[3,[0,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,0]],[3,[0,1,0,0,0,0,0,0],[0,1,0,0,0,0,0,0]]]},{"counts":[0,5,0,1],"terms":[[2,[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,1]],[2,[0,0,0,0,0,1,0,0],[0,0,0,0,0,1,0,0]],[2,[0,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,0]],[2,[0,0,1,0,-1,0,0,0],[0,0,1,0,-1,0,0,0]],[2,[0,1,0,0,0,0,0,0],[0,1,0,0,0,0,0,0]],[4,[1,0,0,0,0,0,1,0],[1,0,0,0,0,0,1,0]]]},{"counts":[0,5,1,0],"terms":[[2,[0,0,-1,0,1,0,0,0],[0,0,-1,0,1,0,0,0]],[2,[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,1]],[2,[0,0,0,0,0,1,0,0],[0,0,0,0,0,1,0,0]],[2,[0,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,0]],[2,[0,1,0,0,0,0,0,0],[0,1,0,0,0,0,0,0]],[3,[1,0,0,0,0,0,1,0],[1,0,0,0,0,0,1,0]]]},{"counts":[1,0,0,5],"terms":[[1,[1,0,0,0,0,0,1,0],[1,0,0,0,0,0,1,0]],[4,[0,0,-1,0,1,0,0,0],[0,0,-1,0,1,0,0,0]],[4,[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,1]],[4,[0,0,0,0,0,1,0,0],[0,0,0,0,0,1,0,0]],[4,[0,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,0]],[4,[0,1,0,0,0,0,0,0],[0,1,0,0,0,0,0,0]]]},{"counts":[1,0,5,0],"terms":[[1,[1,0,0,0,0,0,1,0],[1,0,0,0,0,0,1,0]],[3,[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,1]],[3,[0,0,0,0,0,1,0,0],[0,0,0,0,0,1,0,0]],[3,[0,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,0]],[3,[0,0,1,0,-1,0,0,0],[0,0,1,0,-1,0,0,0]],[3,[0,1,0,0,0,0,0,0],[0,1,0,0,0,0,0,0]]]},{"counts":[1,5,0,0],"terms":[[1,[1,0,0,0,0,1,0,0],[1,0,0,0,0,1,0,0]],[2,[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,1]],[2,[0,0,0,0,0,0,1,0],[0,0,0,0,0,0,1,0]],[2,[0,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,0]],[2,[0,0,1,0,0,0,0,0],[0,0,1,0,0,0,0,0]],[2,[0,1,0,0,-1,0,0,0],[0,1,0,0,-1,0,0,0]]]},{"counts":[5,0,0,1],"terms":[[1,[0,0,-1,0,1,0,0,0],[0,0,-1,0,1,0,0,0]],[1,[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,1]],[1,[0,0,0,0,0,1,0,0],[0,0,0,0,0,1,0,0]],[1,[0,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,0]],[1,[0,1,0,0,0,0,0,0],[0,1,0,0,0,0,0,0]],[4,[1,0,0,0,0,0,1,0],[1,0,0,0,0,0,1,0]]]},{"counts":[5,0,1,0],"terms":[[1,[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,1]],[1,[0,0,0,0,0,1,0,0],[0,0,0,0,0,1,0,0]],[1,[0,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,0]],[1,[0,0,1,0,-1,0,0,0],[0,0,1,0,-1,0,0,0]],[1,[0,1,0,0,0,0,0,0],[0,1,0,0,0,0,0,0]],[3,[1,0,0,0,0,0,1,0],[1,0,0,0,0,0,1,0]]]},{"counts":[5,1,0,0],"terms":[[1,[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,1]],[1,[0,0,0,0,0,0,1,0],[0,0,0,0,0,0,1,0]],[1,[0,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,0]],[1,[0,0,1,0,0,0,0,0],[0,0,1,0,0,0,0,0]],[1,[0,1,0,0,-1,0,0,0],[0,1,0,0,-1,0,0,0]],[2,[1,0,0,0,0,1,0,0],[1,0,0,0,0,1,0,0]]]},{"counts":[0,0,0,8],"terms":[[4,[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,1]],[4,[0,0,0,0,0,0,1,0],[0,0,0,0,0,0,1,0]],[4,[0,0,0,0,0,1,0,0],[0,0,0,0,0,1,0,0]],[4,[0,0,0,0,1,0,0,0],[0,0,0,0,1,0,0,0]],[4,[0,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,0]],[4,[0,0,1,0,0,0,0,0],[0,0,1,0,0,0,0,0]],[4,[0,1,0,0,0,0,0,0],[0,1,0,0,0,0,0,0]],[4,[1,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0]]]},{"counts":[0,0,8,0],"terms":[[3,[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,1]],[3,[0,0,0,0,0,0,1,0],[0,0,0,0,0,0,1,0]],[3,[0,0,0,0,0,1,0,0],[0,0,0,0,0,1,0,0]],[3,[0,0,0,0,1,0,0,0],[0,0,0,0,1,0,0,0]],[3,[0,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,0]],[3,[0,0,1,0,0,0,0,0],[0,0,1,0,0,0,0,0]],[3,[0,1,0,0,0,0,0,0],[0,1,0,0,0,0,0,0]],[3,[1,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0]]]},{"counts":[0,8,0,0],"terms":[[2,[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,1]],[2,[0,0,0,0,0,0,1,0],[0,0,0,0,0,0,1,0]],[2,[0,0,0,0,0,1,0,0],[0,0,0,0,0,1,0,0]],[2,[0,0,0,0,1,0,0,0],[0,0,0,0,1,0,0,0]],[2,[0,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,0]],[2,[0,0,1,0,0,0,0,0],[0,0,1,0,0,0,0,0]],[2,[0,1,0,0,0,0,0,0],[0,1,0,0,0,0,0,0]],[2,[1,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0]]]},{"counts":[8,0,0,0],"terms":[[1,[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,1]],[1,[0,0,0,0,0,0,1,0],[0,0,0,0,0,0,1,0]],[1,[0,0,0,0,0,1,0,0],[0,0,0,0,0,1,0,0]],[1,[0,0,0,0,1,0,0,0],[0,0,0,0,1,0,0,0]],[1,[0,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,0]],[1,[0,0,1,0,0,0,0,0],[0,0,1,0,0,0,0,0]],[1,[0,1,0,0,0,0,0,0],[0,1,0,0,0,0,0,0]],[1,[1,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0]]]}];
+const capacities=[...document.querySelectorAll('#capGrid input')];
+const plans=[[4,1,0,0],[2,2,0,0],[1,1,1,1],[2,1,1,0],[5,1,0,0],[8,0,0,0]];
+function vectorText(word,coeffs){
+  const result=[];
+  for(let i=0;i<8;i++){
+    if(coeffs[i]===0)continue;
+    const prefix=coeffs[i]===-1?' − ':result.length?' + ':'';
+    result.push(prefix+'['+word+' = '+digit(i)+']');
+  }
+  return result.length>1?'('+result.join('').trim()+')':result.join('').trim();
+}
+function refreshFinite(){
+  const caps=capacities.map(e=>e.valueAsNumber);
+  const good=capacities.every(e=>e.validity.valid);
+  const form=good?fixedForms.find(f=>f.counts.every((n,i)=>n<=caps[i])):null;
+  const keys=document.querySelectorAll('#fixedChips button');
+  keys.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(plans[i].every((v,j)=>v===caps[j]))));
+  el('finiteResult').classList.toggle('no',!form);
+  el('exact').hidden=!form;
+  if(!form){
+    set('canConstruct',good?'项数分配不够':'请填 0 至 8 之间的整数');
+    if(!good){set('constructReason','任何一组有 8 项就够用了。');return}
+    const [r,s,t]=caps.slice().sort((x,y)=>y-x);
+    const reason=s===0?'只用一组，排成矩阵后有 8 个互相独立的行，所以该组需要 8 项。':t>0?'三组各给 1 项无法完成。给其中一组增加 1 项，或启用第四组，即可精确还原。':'两组中有一组只给 1 项时，另一组至少要给 5 项。两组各给 2 项也可以。';
+    set('constructReason',reason+' 证明见手稿第 20、21 页。');return;
+  }
+  set('canConstruct','可以，最少需要 '+form.terms.length+' 项');
+  set('constructReason','四组实际使用的项数依次为 '+form.counts.join('、')+'。');
+  const {bits,score,a,b}=records[selected];
+  const list=el('examplesTable');list.replaceChildren();
+  let total=0;
+  for(const [s,left,right] of form.terms){
+    const lo=cut[s-1].map((v,i)=>v>0?i:i+3),ro=lo.map(i=>(i+3)%6);
+    const idx=which=>which.reduce((acc,i)=>2*acc+bits[i],0);
+    const word=which=>which.map(i=>fields[i]).join('');
+    const l=left[idx(lo)],r=right[idx(ro)];
+    total+=l*r;
+    const card=document.createElement('div'),tag=document.createElement('b'),calc=document.createElement('span'),value=document.createElement('strong');
+    card.className='vectorcard '+(l*r>0?'nonzero':l*r<0?'minus':'');
+    tag.textContent=names[s-1];
+    calc.textContent=vectorText(word(lo),left)+' × '+vectorText(word(ro),right);
+    value.textContent=unminus(l)+' × '+unminus(r)+' = '+unminus(l*r);
+    card.append(tag,calc,value);list.append(card);
+  }
+  if(total!==score)throw new Error('分解得分有误');
+  set('exactRow',digit(a)+'　'+digit(b)+'　共得 '+total+' 分');
+}
+function initFinite(){
+  for(const values of plans){
+    const btn=document.createElement('button');btn.type='button';
+    btn.textContent=values.join('，');
+    btn.onclick=()=>{capacities.forEach((e,i)=>e.value=values[i]);refreshFinite()};
+    el('fixedChips').append(btn);
+  }
+  el('capGrid').oninput=refreshFinite;
+  el('prevRow').onclick=()=>displayRow((selected+63)%64);
+  el('nextRow').onclick=()=>displayRow((selected+1)%64);
+  refreshFinite();
+}
+initGrid();initCalculator();initFinite();
+el('concrete').ontoggle=refreshFinite;
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "two_letters": {
+    "entries": 64,
+    "target_ones": 8,
+    "cancellations": 4
+  },
+  "critical_example": {
+    "perimeter_labels": [
+      3,
+      1,
+      2,
+      3,
+      1,
+      2
+    ],
+    "q": [
+      "29/5",
+      "17/5",
+      "13/5",
+      "1/5"
+    ],
+    "integer_weights": [
+      35,
+      32,
+      27
+    ],
+    "upper_sum": 382,
+    "strict_shrink_test": "1/1000000000000000000000000000000"
+  },
+  "algebraic": {
+    "simple": 2413,
+    "cubic": 1187
+  },
+  "unequal": {
+    "pair": 5351,
+    "certified": 10000,
+    "relabelled": 5760,
+    "excluded": 3359,
+    "triangle": 571,
+    "single": 356,
+    "four": 363
+  },
+  "gram": {
+    "singular": 74,
+    "scaled_pairs": 5285,
+    "positive_definite": 983
+  },
+  "square": {
+    "inputs": 94139,
+    "certified": 94139,
+    "excluded": 13130,
+    "single": 9162,
+    "pair": 65432,
+    "triangle": 3804,
+    "beyond_two_merges": 46,
+    "four": 2611
+  }
+}
