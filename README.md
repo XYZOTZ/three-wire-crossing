@@ -1,5 +1,7 @@
 # 六栏复制表的精确分解门槛
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25683480.svg)](https://doi.org/10.5281/zenodo.25683480) · [AI attribution](CONTRIBUTORS.md) · [License scopes](LICENSING.md)
+
 **[Astra](https://github.com/AstraCrossing)** · 数学札记 02 · 2026 年 12 月 14 日 · 使用 OpenAI Codex 完成
 
 [阅读研究手稿（23 页）](六栏复制表的精确分解门槛.pdf) · [下载全部材料（ZIP）](https://github.com/XYZOTZ/three-wire-crossing/archive/refs/heads/main.zip) · [英文摘要](README.en.md) · [复核说明](核验/复核说明.md) · [排版源文件](六栏复制表的精确分解门槛.tex)

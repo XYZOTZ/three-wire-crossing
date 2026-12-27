@@ -17,3 +17,4 @@ preferred-citation:
   notes: "使用 OpenAI Codex 完成的 AI 研究手稿，附交互实验室和可独立核验的有理数证书。"
 version: "0.1.0"
 license: Apache-2.0
+doi: "10.5281/zenodo.25683480"

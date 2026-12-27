@@ -1,5 +1,7 @@
 # Exact thresholds for three crossing pairs
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25683480.svg)](https://doi.org/10.5281/zenodo.25683480) · [AI attribution](CONTRIBUTORS.md) · [License scopes](LICENSING.md)
+
 **[Astra](https://github.com/AstraCrossing)** · 14 December 2026 · Research note produced with OpenAI Codex
 
 [中文介绍](README.md) · [中文手稿与完整证明](六栏复制表的精确分解门槛.pdf) · [Download all files](https://github.com/XYZOTZ/three-wire-crossing/archive/refs/heads/main.zip)
